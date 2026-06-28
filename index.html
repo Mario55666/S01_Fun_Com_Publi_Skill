@@ -1,0 +1,2973 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Infografía interactiva MPI-DUAE con 5 skills pedagógicos: Estilos Visuales, Landing Pages, Games, Escape Room y Animaciones Interactivas. Aplica UX Research y WCAG." />
+<meta name="author" content="d3magindesign" />
+<title>Infografía MPI-DUAE | 5 Skills para Comunicación Publicitaria</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+<style>
+/* =========================================================
+   UX RESEARCH: TOKENS DE DISEÑO CENTRALIZADOS
+   - Paleta con contraste AA/AAA WCAG 2.1
+   - Tipografía legible (Inter)
+   - Espaciado consistente (8px base)
+   ========================================================= */
+:root {
+  --color-primary: #1a4d6e;
+  --color-primary-dark: #0f3a52;
+  --color-accent: #e76f51;
+  --color-secondary: #f4a261;
+  --color-success: #2a9d8f;
+  --color-warning: #e9c46a;
+  --color-danger: #d62828;
+  --color-purple: #6a4c93;
+  --color-bg: #ffffff;
+  --color-bg-alt: #f7f9fb;
+  --color-bg-card: #ffffff;
+  --color-text: #1f2937;
+  --color-text-muted: #4b5563;
+  --color-border: #e5e7eb;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-mono: 'SF Mono', Monaco, Consolas, monospace;
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem;
+  --space-4: 1rem; --space-6: 1.5rem; --space-8: 2rem;
+  --space-12: 3rem; --space-16: 4rem; --space-20: 5rem;
+  --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px; --radius-full: 999px;
+  --shadow-sm: 0 1px 2px rgba(15, 58, 82, 0.06);
+  --shadow-md: 0 4px 12px rgba(15, 58, 82, 0.08);
+  --shadow-lg: 0 12px 32px rgba(15, 58, 82, 0.12);
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --max-width: 1240px;
+  --header-h: 64px;
+}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg-alt);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.skip-link {
+  position: absolute; top: -100px; left: 0;
+  background: var(--color-primary); color: #fff;
+  padding: var(--space-3) var(--space-4);
+  border-radius: 0 0 var(--radius-md) 0;
+  z-index: 9999; font-weight: 600; text-decoration: none;
+  transition: top var(--transition-fast);
+}
+.skip-link:focus { top: 0; outline: 3px solid var(--color-secondary); }
+
+:focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+img, svg { max-width: 100%; height: auto; display: block; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+a { color: var(--color-primary); text-decoration: none; transition: color var(--transition-fast); }
+a:hover { color: var(--color-accent); text-decoration: underline; }
+
+/* ============ HEADER ============ */
+.header {
+  position: sticky; top: 0; z-index: 1000;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+  height: var(--header-h);
+}
+.header-inner {
+  max-width: var(--max-width); margin: 0 auto;
+  padding: 0 var(--space-4); height: 100%;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+}
+.brand {
+  display: flex; align-items: center; gap: var(--space-2);
+  font-weight: 800; font-size: 1.05rem;
+  color: var(--color-primary); text-decoration: none;
+}
+.brand:hover { text-decoration: none; color: var(--color-primary-dark); }
+.brand-mark {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-success));
+  border-radius: var(--radius-sm);
+  display: grid; place-items: center;
+  color: #fff; flex-shrink: 0;
+}
+.nav { display: flex; align-items: center; gap: var(--space-1); flex-wrap: wrap; }
+.nav-link {
+  padding: var(--space-2) var(--space-3);
+  font-size: 0.9rem; font-weight: 500;
+  color: var(--color-text-muted);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+.nav-link:hover, .nav-link.active {
+  color: var(--color-primary); background: var(--color-bg-alt); text-decoration: none;
+}
+.nav-toggle {
+  display: none; width: 40px; height: 40px;
+  border-radius: var(--radius-sm);
+  align-items: center; justify-content: center;
+  color: var(--color-primary);
+}
+.nav-toggle svg { width: 24px; height: 24px; }
+
+@media (max-width: 980px) {
+  .nav-toggle { display: inline-flex; }
+  .nav {
+    position: absolute; top: var(--header-h); left: 0; right: 0;
+    background: #fff; flex-direction: column; align-items: stretch;
+    padding: var(--space-2); gap: var(--space-1);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-12px); opacity: 0; pointer-events: none;
+    transition: all var(--transition-base);
+    max-height: 70vh; overflow-y: auto;
+  }
+  .nav.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+  .nav-link { padding: var(--space-3); font-size: 1rem; }
+}
+
+/* ============ SECCIONES ============ */
+main { display: block; }
+.section {
+  max-width: var(--max-width); margin: 0 auto;
+  padding: var(--space-16) var(--space-4);
+}
+.section-alt { background: var(--color-bg); border-block: 1px solid var(--color-border); }
+.section-alt .section { padding-block: var(--space-16); }
+.section-header { margin-bottom: var(--space-12); max-width: 760px; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  background: rgba(26, 77, 110, 0.08); color: var(--color-primary);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  font-size: 0.78rem; font-weight: 600;
+  letter-spacing: 0.04em; text-transform: uppercase;
+  margin-bottom: var(--space-3);
+}
+.section-title {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 800; color: var(--color-primary-dark);
+  line-height: 1.2; margin-bottom: var(--space-3);
+}
+.section-lead { font-size: 1.05rem; color: var(--color-text-muted); }
+
+/* ============ HERO ============ */
+.hero {
+  background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 60%, var(--color-success) 130%);
+  color: #fff;
+  padding: var(--space-20) var(--space-4) var(--space-16);
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute;
+  top: -50%; right: -10%;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(244, 162, 97, 0.18), transparent 60%);
+  border-radius: 50%;
+}
+.hero-inner { max-width: var(--max-width); margin: 0 auto; position: relative; z-index: 1; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(8px);
+  color: #fff; padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  font-size: 0.85rem; font-weight: 500;
+  margin-bottom: var(--space-6);
+}
+.hero h1 {
+  font-size: clamp(1.9rem, 4.5vw, 3.2rem);
+  font-weight: 800; line-height: 1.1;
+  margin-bottom: var(--space-4); max-width: 880px;
+}
+.hero-subtitle {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 760px; margin-bottom: var(--space-8);
+}
+.hero-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-4); margin-bottom: var(--space-8);
+}
+.meta-card {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-md);
+  padding: var(--space-4); backdrop-filter: blur(8px);
+}
+.meta-card .meta-label {
+  font-size: 0.76rem; color: rgba(255, 255, 255, 0.75);
+  text-transform: uppercase; letter-spacing: 0.05em;
+  margin-bottom: var(--space-1);
+  display: flex; align-items: center; gap: var(--space-2);
+}
+.meta-card .meta-value { font-size: 1.2rem; font-weight: 700; }
+.hero-cta {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  background: var(--color-accent); color: #fff;
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-full);
+  font-weight: 600; font-size: 1rem;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  box-shadow: 0 6px 20px rgba(231, 111, 81, 0.4);
+}
+.hero-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(231, 111, 81, 0.5);
+  color: #fff; text-decoration: none;
+}
+
+/* ============ SKILLS MAP ============ */
+.skills-map {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-4);
+}
+.skill-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  position: relative;
+  overflow: hidden;
+}
+.skill-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--skill-color, var(--color-primary));
+}
+.skill-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.skill-card[data-color="blue"] { --skill-color: var(--color-primary); }
+.skill-card[data-color="coral"] { --skill-color: var(--color-accent); }
+.skill-card[data-color="teal"] { --skill-color: var(--color-success); }
+.skill-card[data-color="amber"] { --skill-color: var(--color-secondary); }
+.skill-card[data-color="purple"] { --skill-color: var(--color-purple); }
+.skill-num {
+  position: absolute; top: var(--space-3); right: var(--space-4);
+  font-size: 3rem; font-weight: 800;
+  color: var(--skill-color); opacity: 0.15;
+  line-height: 1;
+}
+.skill-icon {
+  width: 52px; height: 52px;
+  border-radius: var(--radius-md);
+  background: rgba(0,0,0,0.04);
+  display: grid; place-items: center;
+  margin-bottom: var(--space-3);
+  color: var(--skill-color);
+}
+.skill-icon svg { width: 28px; height: 28px; }
+.skill-card h3 {
+  font-size: 1.15rem; color: var(--color-primary-dark);
+  margin-bottom: var(--space-2);
+}
+.skill-card .skill-tag {
+  display: inline-block;
+  background: var(--skill-color); color: #fff;
+  font-size: 0.72rem; font-weight: 700;
+  padding: 2px 10px; border-radius: var(--radius-full);
+  margin-bottom: var(--space-3);
+}
+.skill-card p { font-size: 0.92rem; color: var(--color-text-muted); }
+
+/* ============ TARJETAS GENÉRICAS ============ */
+.card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.card-grid {
+  display: grid; gap: var(--space-6);
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+.card-icon {
+  width: 48px; height: 48px;
+  border-radius: var(--radius-md);
+  display: grid; place-items: center;
+  margin-bottom: var(--space-4);
+}
+.card-icon svg { width: 26px; height: 26px; }
+.card-icon.blue { background: rgba(26, 77, 110, 0.12); color: var(--color-primary); }
+.card-icon.coral { background: rgba(231, 111, 81, 0.12); color: var(--color-accent); }
+.card-icon.teal { background: rgba(42, 157, 143, 0.12); color: var(--color-success); }
+.card-icon.amber { background: rgba(244, 162, 97, 0.15); color: #c87f3f; }
+.card-icon.purple { background: rgba(106, 76, 147, 0.12); color: var(--color-purple); }
+.card-title {
+  font-size: 1.15rem; font-weight: 700;
+  color: var(--color-primary-dark); margin-bottom: var(--space-2);
+}
+.card-text { font-size: 0.95rem; color: var(--color-text-muted); }
+
+/* ============ TIMELINE SKILL 1 ============ */
+.timeline {
+  position: relative;
+  padding: var(--space-8) 0;
+}
+.timeline-track {
+  position: relative;
+  height: 4px;
+  background: var(--color-border);
+  border-radius: 2px;
+  margin: 0 var(--space-6);
+}
+.timeline-progress {
+  position: absolute; top: 0; left: 0;
+  height: 100%; width: 0;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  border-radius: 2px;
+  transition: width var(--transition-base);
+}
+.timeline-points {
+  position: absolute; top: 50%; left: 0; right: 0;
+  display: flex; justify-content: space-between;
+  transform: translateY(-50%);
+  padding: 0 var(--space-6);
+}
+.timeline-point {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--color-border);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+}
+.timeline-point:hover, .timeline-point.active {
+  border-color: var(--color-accent);
+  transform: scale(1.25);
+  box-shadow: 0 0 0 6px rgba(231, 111, 81, 0.15);
+}
+.timeline-point .year-label {
+  position: absolute; top: -36px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.85rem; font-weight: 700;
+  color: var(--color-primary-dark);
+  white-space: nowrap;
+}
+.timeline-content {
+  margin-top: var(--space-12);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-sm);
+}
+.timeline-era {
+  display: inline-block;
+  background: var(--color-primary);
+  color: #fff;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  font-size: 0.8rem; font-weight: 600;
+  margin-bottom: var(--space-3);
+}
+.timeline-content h3 {
+  font-size: 1.4rem; color: var(--color-primary-dark);
+  margin-bottom: var(--space-4);
+}
+.timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+.timeline-fact {
+  background: var(--color-bg-alt);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--color-accent);
+}
+.timeline-fact .fact-label {
+  font-size: 0.78rem; color: var(--color-text-muted);
+  text-transform: uppercase; letter-spacing: 0.05em;
+  margin-bottom: var(--space-1);
+}
+.timeline-fact .fact-value {
+  font-size: 0.95rem; color: var(--color-text);
+  font-weight: 600;
+}
+
+/* Galería comparativa antes/después */
+.compare-slider {
+  position: relative;
+  max-width: 720px; margin: var(--space-8) auto 0;
+  aspect-ratio: 16/9;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  cursor: ew-resize;
+  user-select: none;
+  background: #0f3a52;
+}
+.compare-layer {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  padding: var(--space-6);
+  text-align: center;
+}
+.compare-before {
+  background: linear-gradient(135deg, #2c2c2c, #4a4a4a);
+  color: #f5e9c8;
+  z-index: 1;
+}
+.compare-after {
+  background: linear-gradient(135deg, var(--color-accent), var(--color-secondary));
+  color: #fff;
+  z-index: 2;
+  clip-path: inset(0 0 0 50%);
+  transition: clip-path 0.05s linear;
+}
+.compare-handle {
+  position: absolute; top: 0; bottom: 0;
+  left: 50%; width: 4px;
+  background: #fff;
+  z-index: 3;
+  transform: translateX(-50%);
+  box-shadow: 0 0 12px rgba(0,0,0,0.4);
+}
+.compare-handle::after {
+  content: ''; position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+.compare-handle::before {
+  content: '⇆'; position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--color-primary);
+  font-weight: 700;
+  z-index: 1; font-size: 18px;
+}
+.compare-label {
+  position: absolute; top: var(--space-3);
+  background: rgba(0,0,0,0.5); color: #fff;
+  padding: 4px 12px; border-radius: var(--radius-full);
+  font-size: 0.8rem; font-weight: 600;
+  z-index: 4;
+}
+.compare-label.left { left: var(--space-3); }
+.compare-label.right { right: var(--space-3); }
+.compare-content {
+  max-width: 480px;
+}
+.compare-content h4 { font-size: 1.4rem; margin-bottom: var(--space-2); }
+.compare-content p { font-size: 0.95rem; opacity: 0.92; }
+
+/* ============ LANDING PAGE SKILL 2 ============ */
+.landing-mockup {
+  background: linear-gradient(180deg, #fff, var(--color-bg-alt));
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  margin-top: var(--space-6);
+}
+.landing-hero {
+  background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+  color: #fff; padding: var(--space-12) var(--space-8);
+  text-align: center; position: relative; overflow: hidden;
+}
+.landing-hero::before {
+  content: ''; position: absolute;
+  top: -30%; right: -10%;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(244, 162, 97, 0.3), transparent 60%);
+  border-radius: 50%;
+}
+.landing-hero h3 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800; margin-bottom: var(--space-3);
+  position: relative; z-index: 1;
+}
+.landing-hero p {
+  font-size: 1rem; opacity: 0.92;
+  max-width: 540px; margin: 0 auto var(--space-6);
+  position: relative; z-index: 1;
+}
+.landing-cta {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  background: var(--color-accent); color: #fff;
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-full);
+  font-weight: 600; position: relative; z-index: 1;
+  box-shadow: 0 6px 20px rgba(231, 111, 81, 0.4);
+}
+.landing-body { padding: var(--space-8); }
+
+/* Triángulo conceptual */
+.triangle-diagram {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-4);
+  margin: var(--space-6) 0;
+}
+.triangle-vertex {
+  position: relative;
+  padding: var(--space-6);
+  border-radius: var(--radius-md);
+  color: #fff;
+  text-align: center;
+  min-height: 180px;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+}
+.triangle-vertex.v1 { background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark)); }
+.triangle-vertex.v2 { background: linear-gradient(135deg, var(--color-accent), #c54f2f); }
+.triangle-vertex.v3 { background: linear-gradient(135deg, var(--color-success), #1f7a70); }
+.triangle-vertex .vertex-icon {
+  width: 44px; height: 44px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  display: grid; place-items: center;
+  margin-bottom: var(--space-3);
+}
+.triangle-vertex h4 { font-size: 1.15rem; margin-bottom: var(--space-2); }
+.triangle-vertex p { font-size: 0.85rem; opacity: 0.92; }
+
+/* Marco legal cheatsheet */
+.legal-cheatsheet {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  margin-top: var(--space-6);
+  border-left: 4px solid var(--color-danger);
+}
+.legal-cheatsheet h4 {
+  color: var(--color-danger);
+  margin-bottom: var(--space-4);
+  display: flex; align-items: center; gap: var(--space-2);
+}
+.legal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-4);
+}
+.legal-item {
+  padding: var(--space-3);
+  background: var(--color-bg-alt);
+  border-radius: var(--radius-sm);
+}
+.legal-item strong {
+  display: block; color: var(--color-primary-dark);
+  font-size: 0.95rem; margin-bottom: var(--space-1);
+}
+.legal-item span { font-size: 0.88rem; color: var(--color-text-muted); }
+
+/* FAQ */
+.faq-list { margin-top: var(--space-6); display: grid; gap: var(--space-3); }
+.faq-item {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.faq-question {
+  width: 100%; text-align: left;
+  padding: var(--space-4) var(--space-6);
+  font-weight: 600; font-size: 0.98rem;
+  color: var(--color-primary-dark);
+  display: flex; align-items: center;
+  justify-content: space-between; gap: var(--space-3);
+  transition: background var(--transition-fast);
+}
+.faq-question:hover { background: var(--color-bg-alt); }
+.faq-question .chevron { transition: transform var(--transition-base); flex-shrink: 0; }
+.faq-item.open .faq-question .chevron { transform: rotate(180deg); }
+.faq-answer {
+  max-height: 0; overflow: hidden;
+  transition: max-height var(--transition-base);
+  padding: 0 var(--space-6);
+}
+.faq-item.open .faq-answer {
+  max-height: 200px;
+  padding-bottom: var(--space-4);
+}
+.faq-answer p {
+  font-size: 0.92rem; color: var(--color-text-muted);
+  padding-top: var(--space-2);
+}
+
+/* ============ GAMES SKILL 3 ============ */
+.game-board {
+  background: linear-gradient(135deg, #2c3e50, #34495e);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  color: #fff;
+  margin-top: var(--space-6);
+}
+.game-header {
+  display: flex; justify-content: space-between;
+  align-items: center; flex-wrap: wrap; gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+.game-team {
+  display: flex; align-items: center; gap: var(--space-3);
+  background: rgba(255,255,255,0.1);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+}
+.team-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  display: grid; place-items: center;
+  font-weight: 700; color: #fff;
+}
+.team-info { display: flex; flex-direction: column; }
+.team-name { font-size: 0.85rem; font-weight: 600; }
+.team-score { font-size: 0.78rem; opacity: 0.8; }
+.team-score strong { color: var(--color-secondary); font-size: 1rem; }
+
+.case-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-4);
+  margin: var(--space-6) 0;
+}
+.case-card {
+  background: #fff;
+  color: var(--color-text);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  border-top: 4px solid var(--color-accent);
+  cursor: pointer;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+.case-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.2);
+}
+.case-card.selected {
+  border-top-color: var(--color-success);
+  box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.3);
+}
+.case-tag {
+  display: inline-block;
+  background: rgba(214, 40, 40, 0.1);
+  color: var(--color-danger);
+  font-size: 0.72rem; font-weight: 700;
+  padding: 2px 10px; border-radius: var(--radius-full);
+  margin-bottom: var(--space-3);
+}
+.case-card h4 { color: var(--color-primary-dark); margin-bottom: var(--space-2); font-size: 1.05rem; }
+.case-card p { font-size: 0.88rem; color: var(--color-text-muted); margin-bottom: var(--space-4); }
+.case-card .case-cta {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--color-primary); font-weight: 600; font-size: 0.88rem;
+}
+
+/* Roles */
+.roles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-4);
+  margin: var(--space-6) 0;
+}
+.role-card {
+  background: var(--color-bg-card);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.role-card:hover, .role-card.active {
+  border-color: var(--role-color, var(--color-primary));
+  transform: translateY(-2px);
+  background: rgba(0,0,0,0.02);
+}
+.role-icon {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--role-color, var(--color-primary));
+  color: #fff;
+  display: grid; place-items: center;
+  margin: 0 auto var(--space-3);
+}
+.role-icon svg { width: 28px; height: 28px; }
+.role-card h5 { font-size: 0.95rem; color: var(--color-primary-dark); margin-bottom: 4px; }
+.role-card p { font-size: 0.78rem; color: var(--color-text-muted); }
+
+/* R-E-A feedback */
+.rea-feedback {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  margin: var(--space-6) 0;
+}
+@media (max-width: 640px) { .rea-feedback { grid-template-columns: 1fr; } }
+.rea-step {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  text-align: center;
+  color: #fff;
+}
+.rea-step.r { background: var(--color-primary); }
+.rea-step.e { background: var(--color-accent); }
+.rea-step.a { background: var(--color-success); }
+.rea-letter {
+  font-size: 2.5rem; font-weight: 800;
+  line-height: 1; margin-bottom: var(--space-2);
+}
+.rea-step h5 { font-size: 1rem; margin-bottom: 4px; }
+.rea-step p { font-size: 0.82rem; opacity: 0.92; }
+
+/* Insignias */
+.badges-row {
+  display: flex; gap: var(--space-3); flex-wrap: wrap;
+  margin: var(--space-6) 0; justify-content: center;
+}
+.badge {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  background: linear-gradient(135deg, var(--color-warning), var(--color-secondary));
+  color: var(--color-primary-dark);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  font-weight: 600; font-size: 0.85rem;
+  box-shadow: var(--shadow-sm);
+}
+.badge svg { width: 18px; height: 18px; }
+.badge.locked { opacity: 0.5; filter: grayscale(1); }
+
+/* ============ ESCAPE ROOM SKILL 4 ============ */
+.escape-room {
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  color: #fff;
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  margin-top: var(--space-6);
+  position: relative;
+  overflow: hidden;
+}
+.escape-room::before {
+  content: ''; position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 20% 30%, rgba(231, 111, 81, 0.15), transparent 40%),
+                    radial-gradient(circle at 80% 70%, rgba(42, 157, 143, 0.15), transparent 40%);
+  pointer-events: none;
+}
+.escape-header {
+  display: flex; justify-content: space-between;
+  align-items: center; flex-wrap: wrap; gap: var(--space-4);
+  margin-bottom: var(--space-6); position: relative; z-index: 1;
+}
+.escape-timer {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  background: rgba(214, 40, 40, 0.2);
+  border: 1px solid rgba(214, 40, 40, 0.5);
+  color: #ff8a8a;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  font-weight: 700; font-size: 1.1rem;
+}
+.escape-mission {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  margin-bottom: var(--space-6);
+  position: relative; z-index: 1;
+}
+.escape-mission h4 {
+  color: var(--color-secondary);
+  margin-bottom: var(--space-2);
+  display: flex; align-items: center; gap: var(--space-2);
+}
+.escape-mission p { font-size: 0.95rem; opacity: 0.9; }
+
+.challenges-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-4);
+  position: relative; z-index: 1;
+}
+.challenge {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  position: relative;
+}
+.challenge:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: var(--color-secondary);
+  transform: translateY(-2px);
+}
+.challenge.completed {
+  background: rgba(42, 157, 143, 0.15);
+  border-color: var(--color-success);
+}
+.challenge.locked { opacity: 0.4; cursor: not-allowed; }
+.challenge-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--color-secondary);
+  color: var(--color-primary-dark);
+  font-weight: 700; font-size: 0.9rem;
+  margin-bottom: var(--space-3);
+}
+.challenge.completed .challenge-num { background: var(--color-success); color: #fff; }
+.challenge h5 { font-size: 1rem; margin-bottom: var(--space-2); }
+.challenge p { font-size: 0.82rem; opacity: 0.8; }
+.challenge-status {
+  position: absolute; top: var(--space-3); right: var(--space-3);
+  color: var(--color-success);
+}
+.challenge-status svg { width: 20px; height: 20px; }
+
+/* Caja fuerte */
+.vault {
+  margin-top: var(--space-6);
+  background: rgba(0,0,0,0.3);
+  border: 2px dashed rgba(255,255,255,0.2);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  text-align: center;
+  position: relative; z-index: 1;
+}
+.vault-icon {
+  width: 80px; height: 80px;
+  background: linear-gradient(135deg, var(--color-warning), var(--color-secondary));
+  border-radius: var(--radius-md);
+  display: grid; place-items: center;
+  margin: 0 auto var(--space-3);
+  color: var(--color-primary-dark);
+}
+.vault-icon svg { width: 40px; height: 40px; }
+.vault h5 { font-size: 1.1rem; margin-bottom: var(--space-2); }
+.vault p { font-size: 0.9rem; opacity: 0.85; margin-bottom: var(--space-4); }
+.vault-code {
+  display: inline-flex; gap: var(--space-2); margin: var(--space-3) 0;
+}
+.vault-digit {
+  width: 44px; height: 56px;
+  background: rgba(255,255,255,0.1);
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: var(--radius-sm);
+  display: grid; place-items: center;
+  font-family: var(--font-mono);
+  font-size: 1.4rem; font-weight: 700;
+  color: var(--color-secondary);
+}
+.vault-digit.filled { background: rgba(244, 162, 97, 0.15); border-color: var(--color-secondary); }
+
+/* ============ ANIMACIONES SKILL 5 ============ */
+.animation-demo {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  margin-top: var(--space-6);
+  box-shadow: var(--shadow-sm);
+}
+.player-controls {
+  display: flex; align-items: center; gap: var(--space-3);
+  margin-bottom: var(--space-6);
+  padding: var(--space-3);
+  background: var(--color-bg-alt);
+  border-radius: var(--radius-md);
+  flex-wrap: wrap;
+}
+.player-btn {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff;
+  display: grid; place-items: center;
+  transition: background var(--transition-fast);
+}
+.player-btn:hover { background: var(--color-primary-dark); }
+.player-btn svg { width: 20px; height: 20px; }
+.player-progress {
+  flex: 1; min-width: 120px;
+  height: 6px;
+  background: var(--color-border);
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+}
+.player-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  width: 0;
+  transition: width 0.3s ease;
+}
+.player-time {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+/* Simulador con sliders */
+.simulator {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+}
+@media (max-width: 720px) { .simulator { grid-template-columns: 1fr; } }
+.sim-controls { display: grid; gap: var(--space-4); }
+.sim-slider-row { display: grid; gap: var(--space-2); }
+.sim-slider-row label {
+  display: flex; justify-content: space-between;
+  font-size: 0.9rem; font-weight: 600;
+  color: var(--color-primary-dark);
+}
+.sim-slider-row label .value {
+  color: var(--color-accent); font-family: var(--font-mono);
+}
+input[type="range"] {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 8px;
+  background: var(--color-border);
+  border-radius: 4px; outline: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  border: 3px solid #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+}
+input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+input[type="range"]::-moz-range-thumb {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  border: 3px solid #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  cursor: pointer;
+}
+input[type="range"]:focus-visible { outline: 3px solid var(--color-secondary); outline-offset: 4px; }
+
+.sim-output {
+  background: var(--color-bg-alt);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  display: grid; place-items: center;
+}
+.sim-bars {
+  display: flex; align-items: flex-end;
+  gap: var(--space-4);
+  height: 220px; width: 100%;
+  max-width: 360px;
+}
+.sim-bar {
+  flex: 1;
+  background: linear-gradient(180deg, var(--bar-color, var(--color-primary)), var(--bar-color-dark, var(--color-primary-dark)));
+  border-radius: 6px 6px 0 0;
+  position: relative;
+  transition: height var(--transition-base);
+  min-height: 8px;
+}
+.sim-bar .bar-label {
+  position: absolute; bottom: -28px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.78rem; color: var(--color-text-muted);
+  font-weight: 600; white-space: nowrap;
+}
+.sim-bar .bar-value {
+  position: absolute; top: -26px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.85rem; font-weight: 700;
+  color: var(--color-primary-dark);
+  font-family: var(--font-mono);
+}
+.sim-result {
+  margin-top: var(--space-12);
+  text-align: center;
+  padding: var(--space-4);
+  background: var(--color-bg-card);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--color-accent);
+}
+.sim-result strong { color: var(--color-primary-dark); display: block; margin-bottom: 4px; }
+.sim-result span { font-size: 0.88rem; color: var(--color-text-muted); }
+
+/* Micro-comprobación */
+.quiz-block {
+  background: var(--color-bg-alt);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  margin-top: var(--space-6);
+}
+.quiz-block h4 {
+  color: var(--color-primary-dark);
+  margin-bottom: var(--space-4);
+  display: flex; align-items: center; gap: var(--space-2);
+}
+.quiz-options { display: grid; gap: var(--space-3); }
+.quiz-option {
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-bg-card);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-size: 0.95rem;
+}
+.quiz-option:hover { border-color: var(--color-primary); }
+.quiz-option.selected { border-color: var(--color-primary); background: rgba(26, 77, 110, 0.05); }
+.quiz-option.correct { border-color: var(--color-success); background: rgba(42, 157, 143, 0.1); }
+.quiz-option.incorrect { border-color: var(--color-danger); background: rgba(214, 40, 40, 0.05); }
+.quiz-option .opt-marker {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--color-bg-alt);
+  border: 2px solid var(--color-border);
+  display: grid; place-items: center;
+  font-weight: 700; font-size: 0.85rem;
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+.quiz-option.correct .opt-marker { background: var(--color-success); color: #fff; border-color: var(--color-success); }
+.quiz-option.incorrect .opt-marker { background: var(--color-danger); color: #fff; border-color: var(--color-danger); }
+.quiz-feedback {
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: 0.92rem;
+  display: none;
+}
+.quiz-feedback.show { display: block; animation: fadeIn 0.4s ease; }
+.quiz-feedback.success { background: rgba(42, 157, 143, 0.1); color: var(--color-success); border-left: 3px solid var(--color-success); }
+.quiz-feedback.error { background: rgba(214, 40, 40, 0.05); color: var(--color-danger); border-left: 3px solid var(--color-danger); }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ============ TABS ============ */
+.tabs {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-bg-card);
+}
+.tab-list {
+  display: flex;
+  background: var(--color-bg-alt);
+  border-bottom: 1px solid var(--color-border);
+  overflow-x: auto;
+}
+.tab-btn {
+  flex: 1; min-width: 140px;
+  padding: var(--space-4) var(--space-3);
+  font-size: 0.9rem; font-weight: 600;
+  color: var(--color-text-muted);
+  border-bottom: 3px solid transparent;
+  transition: all var(--transition-fast);
+  text-align: center; white-space: nowrap;
+}
+.tab-btn:hover { color: var(--color-primary); background: rgba(26, 77, 110, 0.04); }
+.tab-btn[aria-selected="true"] {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-accent);
+  background: var(--color-bg-card);
+}
+.tab-panel { padding: var(--space-8) var(--space-6); display: none; }
+.tab-panel.active { display: block; animation: fadeIn 0.4s ease; }
+
+/* ============ TABLA RESPONSIVA ============ */
+.table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  background: #fff;
+}
+table.data-table {
+  width: 100%; border-collapse: collapse;
+  min-width: 720px;
+}
+.data-table caption {
+  padding: var(--space-4);
+  font-weight: 600; color: var(--color-primary-dark);
+  background: var(--color-bg-alt);
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+}
+.data-table th {
+  background: var(--color-primary);
+  color: #fff;
+  text-align: left;
+  padding: var(--space-3) var(--space-4);
+  font-size: 0.88rem; font-weight: 600;
+}
+.data-table td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.92rem; color: var(--color-text);
+  vertical-align: top;
+}
+.data-table tr:nth-child(even) td { background: var(--color-bg-alt); }
+.data-table tbody tr:hover td { background: rgba(26, 77, 110, 0.04); }
+.data-table .activity-cell { font-weight: 700; color: var(--color-primary-dark); }
+
+/* ============ GRÁFICOS ============ */
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--space-6);
+}
+.chart-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+}
+.chart-card h3 {
+  font-size: 1.1rem; color: var(--color-primary-dark);
+  margin-bottom: var(--space-1);
+  display: flex; align-items: center; gap: var(--space-2);
+}
+.chart-card .chart-desc {
+  font-size: 0.88rem; color: var(--color-text-muted);
+  margin-bottom: var(--space-4);
+}
+.chart-container { position: relative; height: 280px; width: 100%; }
+.chart-legend-info {
+  margin-top: var(--space-4); padding: var(--space-3);
+  background: var(--color-bg-alt);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--color-secondary);
+  font-size: 0.88rem; color: var(--color-text-muted);
+}
+
+/* ============ FORMULARIO ============ */
+.feedback-form {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-sm);
+  max-width: 640px; margin: 0 auto;
+}
+.form-row { margin-bottom: var(--space-4); }
+.form-row label {
+  display: block; font-weight: 600;
+  color: var(--color-primary-dark);
+  margin-bottom: var(--space-2); font-size: 0.95rem;
+}
+.form-row label .req { color: var(--color-danger); }
+.form-control {
+  width: 100%; padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 1rem; font-family: inherit;
+  background: #fff; color: var(--color-text);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.form-control:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(26, 77, 110, 0.15);
+}
+.form-control.invalid { border-color: var(--color-danger); background: #fef5f5; }
+.form-control.valid { border-color: var(--color-success); background: #f0fdf9; }
+.form-hint {
+  font-size: 0.82rem; color: var(--color-text-muted);
+  margin-top: var(--space-1);
+  display: flex; align-items: center; gap: 6px;
+  min-height: 18px;
+}
+.form-hint.error { color: var(--color-danger); }
+.form-hint.success { color: var(--color-success); }
+.rating {
+  display: inline-flex; gap: 4px;
+  flex-direction: row-reverse;
+}
+.rating input { display: none; }
+.rating label {
+  cursor: pointer; width: 36px; height: 36px;
+  display: grid; place-items: center;
+  color: var(--color-border);
+  transition: color var(--transition-fast);
+}
+.rating label svg { width: 28px; height: 28px; }
+.rating label:hover, .rating label:hover ~ label,
+.rating input:checked ~ label { color: var(--color-warning); }
+.btn {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  background: var(--color-primary); color: #fff;
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-md);
+  font-weight: 600; font-size: 1rem;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+.btn:hover { background: var(--color-primary-dark); color: #fff; transform: translateY(-1px); text-decoration: none; }
+
+.toast {
+  position: fixed; bottom: 24px; right: 24px;
+  background: var(--color-primary-dark); color: #fff;
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  display: flex; align-items: center; gap: var(--space-3);
+  font-weight: 500;
+  transform: translateY(120%);
+  transition: transform var(--transition-base);
+  z-index: 9999; max-width: 360px;
+}
+.toast.show { transform: translateY(0); }
+.toast.success { background: var(--color-success); }
+.toast.error { background: var(--color-danger); }
+.toast svg { width: 24px; height: 24px; flex-shrink: 0; }
+
+/* ============ FOOTER ============ */
+.footer {
+  background: var(--color-primary-dark);
+  color: rgba(255, 255, 255, 0.85);
+  padding: var(--space-12) var(--space-4) var(--space-8);
+  margin-top: var(--space-16);
+}
+.footer-inner {
+  max-width: var(--max-width); margin: 0 auto;
+  display: grid; gap: var(--space-6);
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+}
+@media (max-width: 720px) { .footer-inner { grid-template-columns: 1fr; } }
+.footer h4 { color: #fff; font-size: 1rem; margin-bottom: var(--space-3); }
+.footer a { color: rgba(255, 255, 255, 0.85); }
+.footer a:hover { color: var(--color-secondary); }
+.footer ul { list-style: none; display: grid; gap: var(--space-2); font-size: 0.9rem; }
+.footer-bottom {
+  max-width: var(--max-width); margin: var(--space-8) auto 0;
+  padding-top: var(--space-6);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: var(--space-3); font-size: 0.88rem;
+}
+.signature {
+  font-family: var(--font-sans);
+  font-weight: 700; font-style: italic;
+  color: var(--color-secondary);
+  font-size: 1.05rem;
+  display: flex; align-items: center; gap: var(--space-2);
+}
+.signature::before {
+  content: ''; width: 24px; height: 2px;
+  background: var(--color-secondary); display: inline-block;
+}
+
+@media print {
+  .header, .nav-toggle, .hero-cta, .toast { display: none; }
+  body { background: #fff; }
+  .section { padding: var(--space-6) 0; }
+  .card, .chart-card { box-shadow: none; border: 1px solid #ccc; }
+}
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Saltar al contenido principal</a>
+
+<header class="header" role="banner">
+  <div class="header-inner">
+    <a href="#top" class="brand" aria-label="Inicio - Infografía MPI-DUAE con 5 Skills">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" width="22" height="22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/>
+        </svg>
+      </span>
+      <span>MPI-DUAE · 5 Skills</span>
+    </a>
+
+    <button class="nav-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="primary-nav" id="navToggle">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+
+    <nav class="nav" id="primary-nav" aria-label="Navegación principal">
+      <a href="#mapa" class="nav-link">Mapa</a>
+      <a href="#estilos" class="nav-link">Estilos</a>
+      <a href="#landing" class="nav-link">Landing</a>
+      <a href="#games" class="nav-link">Games</a>
+      <a href="#escape" class="nav-link">Escape</a>
+      <a href="#animaciones" class="nav-link">Animaciones</a>
+      <a href="#matriz" class="nav-link">Matriz</a>
+      <a href="#graficos" class="nav-link">Gráficos</a>
+      <a href="#feedback" class="nav-link">Feedback</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero-inner">
+    <span class="hero-badge">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+      </svg>
+      5 Skills pedagógicos · 135 minutos · MPI-DUAE
+    </span>
+    <h1 id="hero-title">Fundamentos de Comunicación Publicitaria</h1>
+    <p class="hero-subtitle">
+      Infografía interactiva que integra cinco skills pedagógicos (Estilos Visuales, Landing Pages, Games, Escape Room y Animaciones Interactivas) en el ciclo experiencial de Kolb, alineados con los principios DUA 3.0 y diseñados bajo principios de UX Research y accesibilidad WCAG 2.1.
+    </p>
+
+    <div class="hero-meta">
+      <div class="meta-card">
+        <div class="meta-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+          </svg>
+          Duración
+        </div>
+        <div class="meta-value">135 minutos</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+          </svg>
+          Skills integrados
+        </div>
+        <div class="meta-value">5 skills</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+          Nivel
+        </div>
+        <div class="meta-value">Primer ciclo</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+          Contexto
+        </div>
+        <div class="meta-value">Perú - IESP</div>
+      </div>
+    </div>
+
+    <a href="#mapa" class="hero-cta">
+      Explorar los 5 skills
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+      </svg>
+    </a>
+  </div>
+</section>
+
+<!-- ===== MAPA DE SKILLS ===== -->
+<section class="section" id="mapa" aria-labelledby="mapa-title">
+  <div class="section-header">
+    <span class="eyebrow">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/>
+      </svg>
+      Visión general
+    </span>
+    <h2 class="section-title" id="mapa-title">Mapeo de Skills en la Sesión</h2>
+    <p class="section-lead">
+      Cada skill se integra en una fase concreta del ciclo experiencial de Kolb. El siguiente mapa muestra dónde encaja cada uno y qué aporta a la sesión de Comunicación Publicitaria.
+    </p>
+  </div>
+
+  <div class="skills-map">
+    <article class="skill-card" data-color="blue">
+      <span class="skill-num">1</span>
+      <div class="skill-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+        </svg>
+      </div>
+      <span class="skill-tag">ACTIVIDAD 1 · EC</span>
+      <h3>Estilos Visuales</h3>
+      <p>El Archivo Vivo de la Publicidad: presenta la evolución histórica mediante fichas de estilo y línea de tiempo visual.</p>
+    </article>
+
+    <article class="skill-card" data-color="coral">
+      <span class="skill-num">2</span>
+      <div class="skill-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+        </svg>
+      </div>
+      <span class="skill-tag">ACTIVIDAD 2 · OR+CA</span>
+      <h3>Landing Pages</h3>
+      <p>El Triángulo que Confunde al Mercado: comunica la teoría formal mediante una página clara y accesible.</p>
+    </article>
+
+    <article class="skill-card" data-color="teal">
+      <span class="skill-num">3</span>
+      <div class="skill-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="8" cy="12" r="2"/><line x1="14" y1="10" x2="18" y2="10"/><line x1="14" y1="14" x2="18" y2="14"/>
+        </svg>
+      </div>
+      <span class="skill-tag">ACTIVIDAD 3 · EA</span>
+      <h3>Games</h3>
+      <p>El Caso en el Banquillo: convierte el análisis ético-legal en un juego de rol con tarjetas, puntuación e insignias.</p>
+    </article>
+
+    <article class="skill-card" data-color="amber">
+      <span class="skill-num">4</span>
+      <div class="skill-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>
+        </svg>
+      </div>
+      <span class="skill-tag">SESIÓN EXTENDIDA</span>
+      <h3>Escape Room</h3>
+      <p>Versión inmersiva de 45 a 60 minutos: retos visuales, pistas progresivas, caja fuerte y certificado de logro.</p>
+    </article>
+
+    <article class="skill-card" data-color="purple">
+      <span class="skill-num">5</span>
+      <div class="skill-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/>
+        </svg>
+      </div>
+      <span class="skill-tag">TRANSVERSAL</span>
+      <h3>Animaciones Interactivas</h3>
+      <p>Visualiza procesos dinámicos: línea de tiempo animada, simulación con sliders y comparador antes/después.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ===== SKILL 1: ESTILOS VISIALES ===== -->
+<section class="section-alt" id="estilos" aria-labelledby="estilos-title">
+  <div class="section">
+    <div class="section-header">
+      <span class="eyebrow">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+        </svg>
+        Skill 1 · Estilos Visuales
+      </span>
+      <h2 class="section-title" id="estilos-title">El Archivo Vivo de la Publicidad</h2>
+      <p class="section-lead">
+        Línea de tiempo interactiva con fichas de estilo por época. Haz clic en cada hito para explorar los rasgos visuales, la técnica de producción y el contexto histórico de cada década.
+      </p>
+    </div>
+
+    <!-- Timeline interactiva -->
+    <div class="timeline">
+      <div class="timeline-track">
+        <div class="timeline-progress" id="timelineProgress"></div>
+        <div class="timeline-points" id="timelinePoints">
+          <button class="timeline-point active" data-era="1950" aria-label="Años 1950">
+            <span class="year-label">1950</span>
+          </button>
+          <button class="timeline-point" data-era="1980" aria-label="Años 1980">
+            <span class="year-label">1980</span>
+          </button>
+          <button class="timeline-point" data-era="2000" aria-label="Años 2000">
+            <span class="year-label">2000</span>
+          </button>
+          <button class="timeline-point" data-era="2020" aria-label="Años 2020">
+            <span class="year-label">2020</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="timeline-content" id="timelineContent" aria-live="polite">
+        <!-- Contenido inyectado por JS -->
+      </div>
+    </div>
+
+    <!-- Galería comparativa antes/después -->
+    <h3 style="margin-top: var(--space-12); margin-bottom: var(--space-2); color: var(--color-primary-dark); font-size: 1.3rem;">Galería comparativa: antes y después</h3>
+    <p style="color: var(--color-text-muted); margin-bottom: var(--space-4);">Arrastra el divisor para comparar un anuncio de Coca-Cola de los años 50 con una versión contemporánea.</p>
+
+    <div class="compare-slider" id="compareSlider" role="slider" aria-label="Comparador visual antes y después" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+      <div class="compare-layer compare-before">
+        <div class="compare-content">
+          <h4>Coca-Cola · 1950</h4>
+          <p>Ilustración realista, tipografía serif, paleta limitada a tres tintas, litografía offset. Mensaje: "Refresco que refresca y energiza".</p>
+        </div>
+      </div>
+      <div class="compare-layer compare-after" id="compareAfter">
+        <div class="compare-content">
+          <h4>Coca-Cola · 2020</h4>
+          <p>Fotografía digital, tipografía sans-serif variable, gradiente RGB, motion graphics. Mensaje: "Comparte un Coke con..."</p>
+        </div>
+      </div>
+      <div class="compare-handle" id="compareHandle"></div>
+      <span class="compare-label left">Antes</span>
+      <span class="compare-label right">Después</span>
+    </div>
+
+    <!-- Referentes visuales -->
+    <h3 style="margin-top: var(--space-12); margin-bottom: var(--space-4); color: var(--color-primary-dark); font-size: 1.3rem;">Mapa de referentes visuales peruanos</h3>
+    <div class="card-grid">
+      <article class="card">
+        <div class="card-icon blue" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <h4 class="card-title">Inca Kola</h4>
+        <p class="card-text">Emblema nacional: paleta amarillo/azul desde los años 40, evolución del isotipo conservando identidad familiar y celebratoria.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon coral" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 11-5.8-1.6"/>
+          </svg>
+        </div>
+        <h4 class="card-title">Pilsen Callao</h4>
+        <p class="card-text">Cervecería con más de 100 años: del cartel litográfico al spot cinematográfico, mantiene el código de amistad y tradición.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon teal" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="13 2 13 9 20 9"/><path d="M20 9v11a2 2 0 01-2 2H6a2 2 0 01-2-2V4a2 2 0 012-2h7l7 7z"/>
+          </svg>
+        </div>
+        <h4 class="card-title">Luz del Sur</h4>
+        <p class="card-text">Servicio público: evolución del lenguaje institucional, desde el formato instructivo hasta la publicidad emocional de servicio.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SKILL 2: LANDING PAGES ===== -->
+<section class="section" id="landing" aria-labelledby="landing-title">
+  <div class="section-header">
+    <span class="eyebrow">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+      </svg>
+      Skill 2 · Landing Pages
+    </span>
+    <h2 class="section-title" id="landing-title">El Triángulo que Confunde al Mercado</h2>
+    <p class="section-lead">
+      Maqueta de landing page que comunica la teoría formal (marketing, publicidad, RRPP) con un hero, infografía de los tres territorios, cheatsheet del marco legal y FAQ accesible.
+    </p>
+  </div>
+
+  <div class="landing-mockup">
+    <!-- Hero -->
+    <div class="landing-hero">
+      <h3>Fundamentos de Comunicación Publicitaria</h3>
+      <p>Distínguele del marketing y las RRPP, comprende el marco legal peruano (Ley N.° 29571) y aplica el objetivo comunicacional correcto a cada segmento.</p>
+      <span class="landing-cta">
+        Aplica lo aprendido en el caso práctico
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </span>
+    </div>
+
+    <div class="landing-body">
+      <!-- Triángulo conceptual -->
+      <h4 style="color: var(--color-primary-dark); margin-bottom: var(--space-2); font-size: 1.1rem;">Los tres territorios</h4>
+      <p style="color: var(--color-text-muted); margin-bottom: var(--space-2); font-size: 0.92rem;">Diferencias clave entre marketing, publicidad y RRPP:</p>
+
+      <div class="triangle-diagram">
+        <div class="triangle-vertex v1">
+          <div class="vertex-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/>
+            </svg>
+          </div>
+          <h4>Marketing</h4>
+          <p>Estrategia global: investiga mercados, define producto, precio, plaza y promoción. Es el paraguas.</p>
+        </div>
+        <div class="triangle-vertex v2">
+          <div class="vertex-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+          </div>
+          <h4>Publicidad</h4>
+          <p>Comunicación paga, unidireccional y masiva. Persuade, informa o recuerda para impulsar la acción.</p>
+        </div>
+        <div class="triangle-vertex v3">
+          <div class="vertex-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+            </svg>
+          </div>
+          <h4>RRPP</h4>
+          <p>Gestión de relaciones con públicos estratégicos. Busca reputación, confianza y legitimidad, no venta directa.</p>
+        </div>
+      </div>
+
+      <!-- Marco legal -->
+      <div class="legal-cheatsheet">
+        <h4>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+          Marco legal peruano · Cheatsheet
+        </h4>
+        <div class="legal-grid">
+          <div class="legal-item">
+            <strong>Ley N.° 29571</strong>
+            <span>Código de Protección y Defensa del Consumidor. Prohíbe publicidad engañosa.</span>
+          </div>
+          <div class="legal-item">
+            <strong>CONAR</strong>
+            <span>Consejo Nacional de Autorregulación Publicitaria. Ética voluntaria del sector.</span>
+          </div>
+          <div class="legal-item">
+            <strong>INDECOPI</strong>
+            <span>Aplica sanciones por publicidad engañosa o desleal.</span>
+          </div>
+          <div class="legal-item">
+            <strong>Derechos del consumidor</strong>
+            <span>Información veraz, libertad de elección, protección contra cláusulas abusivas.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <h4 style="color: var(--color-primary-dark); margin-top: var(--space-8); margin-bottom: var(--space-3); font-size: 1.1rem;">Preguntas frecuentes</h4>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>¿Qué es un brief publicitario?</span>
+            <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+          <div class="faq-answer"><p>Documento estratégico que reúne objetivo, segmento, mensaje, tono, presupuesto y plazos de una campaña. Es el punto de partida creativo.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>¿Cómo se diferencia una campaña de RRPP de una de publicidad?</span>
+            <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+          <div class="faq-answer"><p>La publicidad es paga y unidireccional; las RRPP construyen relaciones bidireccionales con públicos estratégicos (medios, comunidad, stakeholders) sin pago directo por espacio.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>¿Qué es publicidad engañosa según la Ley N.° 29571?</span>
+            <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+          <div class="faq-answer"><p>Toda información falsa o que induce a error sobre características, precio, origen o beneficios del producto. Es sancionada por INDECOPI.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SKILL 3: GAMES ===== -->
+<section class="section-alt" id="games" aria-labelledby="games-title">
+  <div class="section">
+    <div class="section-header">
+      <span class="eyebrow">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="8" cy="12" r="2"/><line x1="14" y1="10" x2="18" y2="10"/><line x1="14" y1="14" x2="18" y2="14"/>
+        </svg>
+        Skill 3 · Games
+      </span>
+      <h2 class="section-title" id="games-title">El Caso en el Banquillo · Versión gamificada</h2>
+      <p class="section-lead">
+        Transforma el análisis ético-legal en un juego de rol competitivo. Equipos con roles asignados analizan tarjetas de casos, reciben puntuación y desbloquean insignias.
+      </p>
+    </div>
+
+    <!-- Tablero de juego -->
+    <div class="game-board">
+      <div class="game-header">
+        <div>
+          <h3 style="color: #fff; margin-bottom: 4px; font-size: 1.2rem;">Tablero de puntuación</h3>
+          <p style="font-size: 0.85rem; opacity: 0.8;">Selecciona un equipo para ver su avance</p>
+        </div>
+        <div style="display: flex; gap: var(--space-3); flex-wrap: wrap;">
+          <div class="game-team">
+            <div class="team-avatar">A</div>
+            <div class="team-info">
+              <span class="team-name">Equipo Alfa</span>
+              <span class="team-score">Puntos: <strong id="scoreA">120</strong></span>
+            </div>
+          </div>
+          <div class="game-team">
+            <div class="team-avatar" style="background: var(--color-success);">B</div>
+            <div class="team-info">
+              <span class="team-name">Equipo Beta</span>
+              <span class="team-score">Puntos: <strong id="scoreB">95</strong></span>
+            </div>
+          </div>
+          <div class="game-team">
+            <div class="team-avatar" style="background: var(--color-purple);">G</div>
+            <div class="team-info">
+              <span class="team-name">Equipo Gamma</span>
+              <span class="team-score">Puntos: <strong id="scoreG">150</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjetas de casos -->
+      <h4 style="color: #fff; margin-bottom: var(--space-3); font-size: 1rem;">Tarjetas de casos · Selecciona una para analizar</h4>
+      <div class="case-cards">
+        <article class="case-card" data-case="1" tabindex="0" role="button" aria-label="Caso 1: Bebida energética dirigida a menores">
+          <span class="case-tag">CONTROVERSIA ÉTICA</span>
+          <h4>Bebida energética para menores</h4>
+          <p>Campaña con dibujos animados y regalos coleccionables dirigida a niños de 8 a 12 años. ¿Viola la Ley N.° 29571?</p>
+          <span class="case-cta">
+            Analizar caso
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </span>
+        </article>
+
+        <article class="case-card" data-case="2" tabindex="0" role="button" aria-label="Caso 2: Whitening con sesgo racial">
+          <span class="case-tag">SESGO RACIAL</span>
+          <h4>Anuncio de "whitening"</h4>
+          <p>Cream facial que promete "aclara tu tono para ser más exitosa". Mensaje con sesgo racial y de género.</p>
+          <span class="case-cta">
+            Analizar caso
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </span>
+        </article>
+
+        <article class="case-card" data-case="3" tabindex="0" role="button" aria-label="Caso 3: Publicidad engañosa inmobiliaria">
+          <span class="case-tag">PUBLICIDAD ENGAÑOSA</span>
+          <h4>Inmobiliaria "Desde $35,000"</h4>
+          <p>Precio de lanzamiento sin stock real. Cuota inicial oculta. INDECOPI recibe 40 denuncias en una semana.</p>
+          <span class="case-cta">
+            Analizar caso
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </span>
+        </article>
+      </div>
+
+      <!-- Roles -->
+      <h4 style="color: #fff; margin-top: var(--space-6); margin-bottom: var(--space-3); font-size: 1rem;">Roles del equipo · Selecciona un rol para ver su misión</h4>
+      <div class="roles-grid">
+        <div class="role-card" data-role="investigador" style="--role-color: var(--color-primary);" tabindex="0" role="button">
+          <div class="role-icon" style="background: var(--color-primary);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <h5>Investigador</h5>
+          <p>Identifica el tipo de comunicación</p>
+        </div>
+        <div class="role-card" data-role="abogado" style="--role-color: var(--color-danger);" tabindex="0" role="button">
+          <div class="role-icon" style="background: var(--color-danger);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 8h18M5 8l2 8a3 3 0 003 3h4a3 3 0 003-3l2-8"/></svg>
+          </div>
+          <h5>Abogado</h5>
+          <p>Analiza el marco ético-legal</p>
+        </div>
+        <div class="role-card" data-role="creativo" style="--role-color: var(--color-accent);" tabindex="0" role="button">
+          <div class="role-icon" style="background: var(--color-accent);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+          </div>
+          <h5>Creativo</h5>
+          <p>Propone la versión corregida</p>
+        </div>
+        <div class="role-card" data-role="consumidor" style="--role-color: var(--color-success);" tabindex="0" role="button">
+          <div class="role-icon" style="background: var(--color-success);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <h5>Consumidor</h5>
+          <p>Evalúa el impacto en el público</p>
+        </div>
+      </div>
+
+      <!-- R-E-A Feedback -->
+      <h4 style="color: #fff; margin-top: var(--space-6); margin-bottom: var(--space-3); font-size: 1rem;">Retroalimentación R-E-A</h4>
+      <div class="rea-feedback">
+        <div class="rea-step r">
+          <div class="rea-letter">R</div>
+          <h5>Reconocer</h5>
+          <p>Identifica qué se hizo bien en el análisis del equipo.</p>
+        </div>
+        <div class="rea-step e">
+          <div class="rea-letter">E</div>
+          <h5>Especificar</h5>
+          <p>Detalla el aspecto concreto con ejemplos verificables.</p>
+        </div>
+        <div class="rea-step a">
+          <div class="rea-letter">A</div>
+          <h5>Avanzar</h5>
+          <p>Propón un siguiente paso accionable y medible.</p>
+        </div>
+      </div>
+
+      <!-- Insignias -->
+      <h4 style="color: #fff; margin-top: var(--space-6); margin-bottom: var(--space-3); font-size: 1rem;">Insignias desbloqueables</h4>
+      <div class="badges-row">
+        <span class="badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Detective ético
+        </span>
+        <span class="badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Defensor del consumidor
+        </span>
+        <span class="badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          Creativo responsable
+        </span>
+        <span class="badge locked">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          Maestro del brief (bloqueado)
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SKILL 4: ESCAPE ROOM ===== -->
+<section class="section" id="escape" aria-labelledby="escape-title">
+  <div class="section-header">
+    <span class="eyebrow">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>
+      </svg>
+      Skill 4 · Escape Room
+    </span>
+    <h2 class="section-title" id="escape-title">Agencia en Crisis · Escape Room Extendido</h2>
+    <p class="section-lead">
+      Sesión inmersiva de 45 a 60 minutos. Resuelve cuatro retos progresivos para desbloquear la caja fuerte con el código ético que restaurará la reputación de la agencia.
+    </p>
+  </div>
+
+  <div class="escape-room">
+    <div class="escape-header">
+      <div>
+        <h3 style="color: #fff; font-size: 1.4rem; margin-bottom: 4px;">"Agencia de publicidad en crisis"</h3>
+        <p style="font-size: 0.9rem; opacity: 0.85;">Tu equipo debe restaurar la ética publicitaria antes de que el reloj llegue a cero.</p>
+      </div>
+      <div class="escape-timer" id="escapeTimer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span id="timerDisplay">45:00</span>
+      </div>
+    </div>
+
+    <div class="escape-mission">
+      <h4>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+        </svg>
+        Misión final
+      </h4>
+      <p>Resuelve los cuatro retos en orden. Cada reto completado revela un dígito del código de la caja fuerte. Ingresa el código correcto para restaurar la reputación de la agencia y obtener el certificado de logro.</p>
+    </div>
+
+    <div class="challenges-grid" id="challengesGrid">
+      <div class="challenge" data-challenge="1" tabindex="0" role="button" aria-label="Reto 1: Línea de tiempo de la publicidad">
+        <span class="challenge-num">1</span>
+        <h5>Línea de tiempo</h5>
+        <p>Ordena cronológicamente cuatro hitos de la historia publicitaria: prensa 50, TV 80, banner 2000, reel 2020.</p>
+      </div>
+      <div class="challenge locked" data-challenge="2" tabindex="0" role="button" aria-label="Reto 2: Emparejar conceptos, bloqueado">
+        <span class="challenge-num">2</span>
+        <h5>Empareja conceptos</h5>
+        <p>Conecta cada término (marketing, publicidad, RRPP) con su definición correcta.</p>
+      </div>
+      <div class="challenge locked" data-challenge="3" tabindex="0" role="button" aria-label="Reto 3: Caso ético, bloqueado">
+        <span class="challenge-num">3</span>
+        <h5>Caso ético</h5>
+        <p>Identifica tres infracciones a la Ley N.° 29571 en un anuncio de bebida energética.</p>
+      </div>
+      <div class="challenge locked" data-challenge="4" tabindex="0" role="button" aria-label="Reto 4: Rediseño, bloqueado">
+        <span class="challenge-num">4</span>
+        <h5>Rediseña el mensaje</h5>
+        <p>Propón una versión corregida respetando el marco ético-legal y el segmento NSE C.</p>
+      </div>
+    </div>
+
+    <div class="vault">
+      <div class="vault-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="5"/><line x1="12" y1="7" x2="12" y2="9"/><line x1="12" y1="15" x2="12" y2="17"/><line x1="7" y1="12" x2="9" y2="12"/><line x1="15" y1="12" x2="17" y2="12"/>
+        </svg>
+      </div>
+      <h5>Caja fuerte del código ético</h5>
+      <p>Cada reto completado revela un dígito. Ingresa el código de 4 dígitos para desbloquear el certificado.</p>
+      <div class="vault-code" id="vaultCode">
+        <div class="vault-digit" data-pos="0">_</div>
+        <div class="vault-digit" data-pos="1">_</div>
+        <div class="vault-digit" data-pos="2">_</div>
+        <div class="vault-digit" data-pos="3">_</div>
+      </div>
+      <p style="font-size: 0.82rem; opacity: 0.7; margin-top: var(--space-3);">Pista: el código se construye con el número de cada reto completado.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SKILL 5: ANIMACIONES INTERACTIVAS ===== -->
+<section class="section-alt" id="animaciones" aria-labelledby="anim-title">
+  <div class="section">
+    <div class="section-header">
+      <span class="eyebrow">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/>
+        </svg>
+        Skill 5 · Animaciones Interactivas
+      </span>
+      <h2 class="section-title" id="anim-title">Visualización de procesos dinámicos</h2>
+      <p class="section-lead">
+        Tres demostraciones interactivas: reproductor de línea de tiempo, simulador con sliders que muestra cómo cambia el peso de cada disciplina según el objetivo, y micro-comprobación con feedback R-E-A.
+      </p>
+    </div>
+
+    <div class="animation-demo">
+      <!-- Reproductor de línea de tiempo -->
+      <h3 style="color: var(--color-primary-dark); margin-bottom: var(--space-2); font-size: 1.1rem;">Reproductor de línea de tiempo publicitaria</h3>
+      <p style="color: var(--color-text-muted); margin-bottom: var(--space-4); font-size: 0.92rem;">Pulsa play para ver la evolución automática, o usa los botones para navegar manualmente.</p>
+
+      <div class="player-controls">
+        <button class="player-btn" id="playBtn" aria-label="Reproducir animación">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </button>
+        <button class="player-btn" id="prevBtn" aria-label="Retroceder" style="background: var(--color-bg-alt); color: var(--color-primary);">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+        <button class="player-btn" id="nextBtn" aria-label="Avanzar" style="background: var(--color-bg-alt); color: var(--color-primary);">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+        <div class="player-progress">
+          <div class="player-fill" id="playerFill"></div>
+        </div>
+        <span class="player-time"><span id="playerStep">1</span> / 4</span>
+      </div>
+
+      <div id="playerContent" aria-live="polite" style="padding: var(--space-6); background: var(--color-bg-alt); border-radius: var(--radius-md); min-height: 140px;">
+        <!-- Contenido inyectado por JS -->
+      </div>
+
+      <!-- Simulador con sliders -->
+      <h3 style="color: var(--color-primary-dark); margin-top: var(--space-12); margin-bottom: var(--space-2); font-size: 1.1rem;">Simulador: peso de cada disciplina según el objetivo</h3>
+      <p style="color: var(--color-text-muted); margin-bottom: var(--space-2); font-size: 0.92rem;">Ajusta los sliders para ver cómo cambia la importancia de marketing, publicidad y RRPP según el contexto.</p>
+
+      <div class="simulator">
+        <div class="sim-controls">
+          <div class="sim-slider-row">
+            <label for="simVentas">Objetivo: Ventas <span class="value" id="valVentas">70%</span></label>
+            <input type="range" id="simVentas" min="0" max="100" value="70" aria-describedby="simDesc" />
+          </div>
+          <div class="sim-slider-row">
+            <label for="simReputacion">Objetivo: Reputación <span class="value" id="valReputacion">30%</span></label>
+            <input type="range" id="simReputacion" min="0" max="100" value="30" aria-describedby="simDesc" />
+          </div>
+          <div class="sim-slider-row">
+            <label for="simPresupuesto">Presupuesto disponible <span class="value" id="valPresupuesto">Medio</span></label>
+            <input type="range" id="simPresupuesto" min="0" max="100" value="50" aria-describedby="simDesc" />
+          </div>
+          <p id="simDesc" style="font-size: 0.82rem; color: var(--color-text-muted); margin-top: var(--space-2);">El simulador muestra cómo cada variable afecta la distribución recomendada de esfuerzos.</p>
+        </div>
+
+        <div class="sim-output">
+          <div class="sim-bars" id="simBars">
+            <div class="sim-bar" style="--bar-color: var(--color-primary); --bar-color-dark: var(--color-primary-dark); height: 60%;">
+              <span class="bar-value" id="barMarketing">60</span>
+              <span class="bar-label">Marketing</span>
+            </div>
+            <div class="sim-bar" style="--bar-color: var(--color-accent); --bar-color-dark: #c54f2f; height: 80%;">
+              <span class="bar-value" id="barPublicidad">80</span>
+              <span class="bar-label">Publicidad</span>
+            </div>
+            <div class="sim-bar" style="--bar-color: var(--color-success); --bar-color-dark: #1f7a70; height: 30%;">
+              <span class="bar-value" id="barRRPP">30</span>
+              <span class="bar-label">RRPP</span>
+            </div>
+          </div>
+          <div class="sim-result" id="simResult">
+            <strong>Recomendación</strong>
+            <span id="simResultText">Con alta prioridad a ventas y presupuesto medio, prioriza publicidad paga masiva con apoyo de RRPP de producto.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Micro-comprobación -->
+      <h3 style="color: var(--color-primary-dark); margin-top: var(--space-12); margin-bottom: var(--space-2); font-size: 1.1rem;">Micro-comprobación interactiva</h3>
+      <p style="color: var(--color-text-muted); margin-bottom: var(--space-2); font-size: 0.92rem;">Verifica tu comprensión con feedback inmediato R-E-A.</p>
+
+      <div class="quiz-block">
+        <h4>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          Una inmobiliaria lanza "Desde $35,000" sin stock real. ¿Qué disciplina predomina y qué ley vulnera?
+        </h4>
+        <div class="quiz-options" id="quizOptions">
+          <div class="quiz-option" data-correct="false" tabindex="0" role="button">
+            <span class="opt-marker">A</span>
+            <span>RRPP vulnerando el Código del Consumidor en su versión original.</span>
+          </div>
+          <div class="quiz-option" data-correct="true" tabindex="0" role="button">
+            <span class="opt-marker">B</span>
+            <span>Publicidad engañosa vulnerando la Ley N.° 29571 (Código de Protección y Defensa del Consumidor).</span>
+          </div>
+          <div class="quiz-option" data-correct="false" tabindex="0" role="button">
+            <span class="opt-marker">C</span>
+            <span>Marketing relacional sin infracción legal, solo mala práctica comercial.</span>
+          </div>
+          <div class="quiz-option" data-correct="false" tabindex="0" role="button">
+            <span class="opt-marker">D</span>
+            <span>Publicidad comparativa permitida bajo el CONAR.</span>
+          </div>
+        </div>
+        <div class="quiz-feedback" id="quizFeedback"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MATRIZ DE COBERTURA ===== -->
+<section class="section" id="matriz" aria-labelledby="matriz-title">
+  <div class="section-header">
+    <span class="eyebrow">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/>
+      </svg>
+      Cobertura
+    </span>
+    <h2 class="section-title" id="matriz-title">Matriz Actividad · Skill · Imágenes requeridas</h2>
+    <p class="section-lead">
+      Cruce de cada actividad con su skill principal y los recursos visuales necesarios. Permite planificar la producción de imágenes antes de la sesión.
+    </p>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <caption>Matriz de cobertura: actividad · skill · imágenes requeridas</caption>
+      <thead>
+        <tr>
+          <th scope="col">Actividad</th>
+          <th scope="col">Skill principal</th>
+          <th scope="col">Fase Kolb</th>
+          <th scope="col">Imágenes / recursos visuales necesarios</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="activity-cell">1. Archivo Vivo</td>
+          <td>Estilos Visuales</td>
+          <td>EC</td>
+          <td>Fichas de estilo por época · Línea de tiempo visual · Galería comparativa de anuncios · Mapa de referentes visuales peruanos.</td>
+        </tr>
+        <tr>
+          <td class="activity-cell">2. Triángulo Conceptual</td>
+          <td>Landing Pages</td>
+          <td>OR + CA</td>
+          <td>Hero con título y subtítulo · Infografía de los tres territorios · Extracto visual del marco legal · FAQ con iconos · CTA final.</td>
+        </tr>
+        <tr>
+          <td class="activity-cell">3. Caso en el Banquillo</td>
+          <td>Games (+ Escape Room opcional)</td>
+          <td>EA</td>
+          <td>Tarjetas de casos · Tablero de puntuación · Iconos de roles · Carteles R-E-A · Insignias/logros · (Escape: ambientación, retos, pistas, caja fuerte, certificado).</td>
+        </tr>
+        <tr>
+          <td class="activity-cell">Transversal</td>
+          <td>Animaciones Interactivas</td>
+          <td>Todas</td>
+          <td>Animación de línea de tiempo paso a paso · Simulación con sliders · Comparador antes/después · Micro-comprobación con feedback R-E-A.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===== GRÁFICOS COMPARATIVOS ===== -->
+<section class="section-alt" id="graficos" aria-labelledby="chart-title">
+  <div class="section">
+    <div class="section-header">
+      <span class="eyebrow">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+        </svg>
+        Comparativa
+      </span>
+      <h2 class="section-title" id="chart-title">Gráficos: Skills vs Ciclo Kolb vs DUA</h2>
+      <p class="section-lead">
+        Visualización estadística que compara la cobertura de los cinco skills, su distribución en las fases Kolb y la relación con los principios DUA. Permite identificar brechas y oportunidades de excelencia didáctica.
+      </p>
+    </div>
+
+    <div class="charts-grid">
+      <article class="chart-card">
+        <h3>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21.21 15.89A10 10 0 118 2.83"/><path d="M22 12A10 10 0 0012 2v10z"/>
+          </svg>
+          Distribución temporal por skill
+        </h3>
+        <p class="chart-desc">Reparto de los 135 minutos entre los cinco skills integrados.</p>
+        <div class="chart-container">
+          <canvas id="chartPie" role="img" aria-label="Gráfico de torta: distribución de 135 minutos entre los cinco skills"></canvas>
+        </div>
+        <div class="chart-legend-info">
+          El skill Games recibe la mayor inversión (35 min) por ser la fase de Experimentación Activa donde se consolida la transferencia.
+        </div>
+      </article>
+
+      <article class="chart-card">
+        <h3>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+          Cobertura DUA por skill
+        </h3>
+        <p class="chart-desc">Puntaje 1-5 sobre la intensidad con que cada skill aplica cada principio DUA.</p>
+        <div class="chart-container">
+          <canvas id="chartBar" role="img" aria-label="Gráfico de barras: cobertura de los tres principios DUA en cada uno de los cinco skills"></canvas>
+        </div>
+        <div class="chart-legend-info">
+          Animaciones Interactivas alcanza el puntaje máximo en representación y acción, consolidando la excelencia didáctica transversal.
+        </div>
+      </article>
+
+      <article class="chart-card">
+        <h3>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          Skills vs Fases Kolb (dispersión)
+        </h3>
+        <p class="chart-desc">Cada punto representa un skill en una fase Kolb y su profundidad de aplicación.</p>
+        <div class="chart-container">
+          <canvas id="chartScatter" role="img" aria-label="Diagrama de dispersión: relación entre skills y fases del ciclo Kolb"></canvas>
+        </div>
+        <div class="chart-legend-info">
+          La dispersión muestra que cada skill se concentra en su fase de pertenencia, con Animaciones Interactivas cubriendo todas las fases de forma transversal.
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FORMULARIO DE FEEDBACK ===== -->
+<section class="section" id="feedback" aria-labelledby="fb-title">
+  <div class="section-header">
+    <span class="eyebrow">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/>
+      </svg>
+      Feedback
+    </span>
+    <h2 class="section-title" id="fb-title">Valida tu comprensión de los 5 skills</h2>
+    <p class="section-lead">
+      Formulario con validación inmediata y feedback visual. Permite autoevaluar la comprensión de la sesión y recibir confirmación en tiempo real.
+    </p>
+  </div>
+
+  <form class="feedback-form" id="feedbackForm" novalidate>
+    <div class="form-row">
+      <label for="fname">Nombre <span class="req" aria-hidden="true">*</span></label>
+      <input type="text" id="fname" name="fname" class="form-control" required minlength="2" autocomplete="name" aria-describedby="fname-hint" />
+      <div class="form-hint" id="fname-hint" aria-live="polite">Ingresa tu nombre (mínimo 2 caracteres).</div>
+    </div>
+
+    <div class="form-row">
+      <label for="femail">Correo institucional <span class="req" aria-hidden="true">*</span></label>
+      <input type="email" id="femail" name="femail" class="form-control" required autocomplete="email" aria-describedby="femail-hint" />
+      <div class="form-hint" id="femail-hint" aria-live="polite">Usa un correo válido, ej. nombre@iesp.edu.pe</div>
+    </div>
+
+    <div class="form-row">
+      <label for="fskill">¿Cuál skill te parece más útil para tu práctica docente? <span class="req" aria-hidden="true">*</span></label>
+      <select id="fskill" name="fskill" class="form-control" required aria-describedby="fskill-hint">
+        <option value="">Selecciona un skill</option>
+        <option value="estilos">Estilos Visuales</option>
+        <option value="landing">Landing Pages</option>
+        <option value="games">Games</option>
+        <option value="escape">Escape Room</option>
+        <option value="animaciones">Animaciones Interactivas</option>
+      </select>
+      <div class="form-hint" id="fskill-hint" aria-live="polite">Elige una opción.</div>
+    </div>
+
+    <div class="form-row">
+      <label>Valora la claridad de la infografía <span class="req" aria-hidden="true">*</span></label>
+      <div class="rating" role="radiogroup" aria-label="Calificación de 1 a 5 estrellas">
+        <input type="radio" id="star5" name="rating" value="5" /><label for="star5" aria-label="5 estrellas"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></label>
+        <input type="radio" id="star4" name="rating" value="4" /><label for="star4" aria-label="4 estrellas"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></label>
+        <input type="radio" id="star3" name="rating" value="3" /><label for="star3" aria-label="3 estrellas"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></label>
+        <input type="radio" id="star2" name="rating" value="2" /><label for="star2" aria-label="2 estrellas"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></label>
+        <input type="radio" id="star1" name="rating" value="1" /><label for="star1" aria-label="1 estrella"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></label>
+      </div>
+      <div class="form-hint" id="rating-hint" aria-live="polite">Selecciona al menos una estrella.</div>
+    </div>
+
+    <div class="form-row">
+      <label for="fmsg">Comentario (opcional)</label>
+      <textarea id="fmsg" name="fmsg" class="form-control" rows="3" maxlength="300" aria-describedby="fmsg-hint" placeholder="Escribe aquí tus observaciones..."></textarea>
+      <div class="form-hint" id="fmsg-hint" aria-live="polite">Máximo 300 caracteres. <span id="charCount">0</span>/300</div>
+    </div>
+
+    <button type="submit" class="btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+      </svg>
+      Enviar feedback
+    </button>
+  </form>
+</section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer" role="contentinfo">
+  <div class="footer-inner">
+    <div>
+      <h4>Infografía MPI-DUAE · 5 Skills</h4>
+      <p style="font-size: 0.9rem; color: rgba(255,255,255,0.7);">
+        Integración de cinco skills pedagógicos (Estilos Visuales, Landing Pages, Games, Escape Room y Animaciones Interactivas) en el ciclo experiencial de Kolb, alineados con DUA 3.0 y diseñados bajo UX Research y WCAG 2.1.
+      </p>
+    </div>
+    <div>
+      <h4>Skills</h4>
+      <ul>
+        <li><a href="#estilos">Estilos Visuales</a></li>
+        <li><a href="#landing">Landing Pages</a></li>
+        <li><a href="#games">Games</a></li>
+        <li><a href="#escape">Escape Room</a></li>
+        <li><a href="#animaciones">Animaciones</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Recursos</h4>
+      <ul>
+        <li><a href="#mapa">Mapa general</a></li>
+        <li><a href="#matriz">Matriz de cobertura</a></li>
+        <li><a href="#graficos">Gráficos</a></li>
+        <li><a href="#feedback">Formulario</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Marco legal</h4>
+      <ul>
+        <li>Ley N.° 29571 - Perú</li>
+        <li>Código del Consumidor</li>
+        <li>CONAR</li>
+        <li>INDECOPI</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div>© 2026 - Sesión generada por el Agente MPI-DUAE · Contexto IESP / Universidad - Perú</div>
+    <div class="signature">d3magindesign</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+  </svg>
+  <span id="toastMsg">Mensaje</span>
+</div>
+
+<script>
+/* =========================================================
+   UX RESEARCH: JAVASCRIPT PROGRESIVO
+   Comentarios explican decisiones UX en cada bloque
+   ========================================================= */
+(function () {
+  'use strict';
+
+  /* ---------- 1. MENÚ MÓVIL ACCESIBLE ---------- */
+  const navToggle = document.getElementById('navToggle');
+  const primaryNav = document.getElementById('primary-nav');
+  if (navToggle && primaryNav) {
+    navToggle.addEventListener('click', function () {
+      const isOpen = primaryNav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    primaryNav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        primaryNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && primaryNav.classList.contains('open')) {
+        primaryNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.focus();
+      }
+    });
+  }
+
+  /* ---------- 2. SCROLLSPY ---------- */
+  const sections = document.querySelectorAll('main section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  if ('IntersectionObserver' in window && sections.length) {
+    const spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(function (l) {
+            l.classList.toggle('active', l.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    sections.forEach(function (s) { spy.observe(s); });
+  }
+
+  /* ---------- 3. TOAST ---------- */
+  const toast = document.getElementById('toast');
+  const toastMsg = document.getElementById('toastMsg');
+  let toastTimer;
+  function showToast(message, type) {
+    if (!toast) return;
+    toastMsg.textContent = message;
+    toast.classList.remove('success', 'error');
+    if (type) toast.classList.add(type);
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 3800);
+  }
+  window.showToast = showToast;
+
+  /* ---------- 4. SKILL 1: TIMELINE INTERACTIVA ---------- */
+  const eraData = {
+    '1950': {
+      title: 'Años 50 · La era de la prensa y la litografía',
+      desc: 'La publicidad peruana se consolida en diarios y revistas. Las piezas son ilustraciones realistas con tipografía serif y paletas limitadas a tres tintas por restricciones técnicas de la litografía offset.',
+      facts: [
+        { label: 'Soporte', value: 'Prensa y cartelería litográfica' },
+        { label: 'Tipografía', value: 'Serif clásica, manual' },
+        { label: 'Color', value: 'Tricromía: negro, rojo, amarillo' },
+        { label: 'Técnica', value: 'Litografía offset, ilustración realista' }
+      ]
+    },
+    '1980': {
+      title: 'Años 80 · El auge de la televisión',
+      desc: 'La TV color masifica el spot publicitario. Aparecen los jingles memorables y los personajes publicitarios. La publicidad se vuelve sonora y narrativa.',
+      facts: [
+        { label: 'Soporte', value: 'TV color, radio FM, valla pública' },
+        { label: 'Tipografía', value: 'Sans-serif geométrica, bold' },
+        { label: 'Color', value: 'Cuatricromía completa CMYK' },
+        { label: 'Técnica', value: 'Spot filmado en 35mm, jingle musical' }
+      ]
+    },
+    '2000': {
+      title: 'Años 2000 · La era digital y el banner',
+      desc: 'Internet llega al consumidor masivo. El banner publicitario estandariza formatos (468x60, 300x250). Aparece el email marketing y los primeros buscadores con AdWords.',
+      facts: [
+        { label: 'Soporte', value: 'Web, email, buscadores' },
+        { label: 'Tipografía', value: 'Web-safe: Arial, Verdana' },
+        { label: 'Color', value: 'RGB optimizado para pantalla' },
+        { label: 'Técnica', value: 'GIF animado, HTML estático, Flash' }
+      ]
+    },
+    '2020': {
+      title: 'Años 2020 · Mobile-first y contenido social',
+      desc: 'El reel y el story dominan. La publicidad es vertical, interactiva y generada por IA. Micro-influencers y contenido efímero redefinen la persuasión.',
+      facts: [
+        { label: 'Soporte', value: 'Reels, TikTok, Stories, podcasts' },
+        { label: 'Tipografía', value: 'Variable fonts, dinámica' },
+        { label: 'Color', value: 'HDR, gradientes generativos' },
+        { label: 'Técnica', value: 'Motion graphics, IA generativa, AR' }
+      ]
+    }
+  };
+
+  const timelinePoints = document.querySelectorAll('.timeline-point');
+  const timelineContent = document.getElementById('timelineContent');
+  const timelineProgress = document.getElementById('timelineProgress');
+
+  function renderTimeline(era) {
+    const d = eraData[era];
+    if (!d) return;
+    timelineContent.innerHTML = '<span class="timeline-era">ÉPOCA ' + era + '</span>' +
+      '<h3>' + d.title + '</h3>' +
+      '<p style="color: var(--color-text-muted); margin-bottom: var(--space-4);">' + d.desc + '</p>' +
+      '<div class="timeline-grid">' +
+        d.facts.map(function (f) {
+          return '<div class="timeline-fact"><div class="fact-label">' + f.label + '</div><div class="fact-value">' + f.value + '</div></div>';
+        }).join('') +
+      '</div>';
+  }
+
+  timelinePoints.forEach(function (p, i) {
+    p.addEventListener('click', function () {
+      const era = p.getAttribute('data-era');
+      timelinePoints.forEach(function (q) { q.classList.remove('active'); });
+      p.classList.add('active');
+      timelineProgress.style.width = (i / (timelinePoints.length - 1)) * 100 + '%';
+      renderTimeline(era);
+    });
+    p.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); p.click(); }
+    });
+  });
+  renderTimeline('1950');
+
+  /* ---------- 5. SKILL 1: COMPARADOR ANTES/DESPUÉS ---------- */
+  const compareSlider = document.getElementById('compareSlider');
+  const compareAfter = document.getElementById('compareAfter');
+  const compareHandle = document.getElementById('compareHandle');
+
+  if (compareSlider && compareAfter && compareHandle) {
+    let isDragging = false;
+
+    function setComparePosition(percent) {
+      percent = Math.max(0, Math.min(100, percent));
+      compareAfter.style.clipPath = 'inset(0 0 0 ' + percent + '%)';
+      compareHandle.style.left = percent + '%';
+      compareSlider.setAttribute('aria-valuenow', Math.round(percent));
+    }
+
+    function updateFromEvent(clientX) {
+      const rect = compareSlider.getBoundingClientRect();
+      const percent = ((clientX - rect.left) / rect.width) * 100;
+      setComparePosition(percent);
+    }
+
+    compareSlider.addEventListener('mousedown', function (e) {
+      isDragging = true;
+      updateFromEvent(e.clientX);
+    });
+    document.addEventListener('mousemove', function (e) {
+      if (isDragging) updateFromEvent(e.clientX);
+    });
+    document.addEventListener('mouseup', function () { isDragging = false; });
+
+    // Touch
+    compareSlider.addEventListener('touchstart', function (e) {
+      isDragging = true;
+      updateFromEvent(e.touches[0].clientX);
+    }, { passive: true });
+    document.addEventListener('touchmove', function (e) {
+      if (isDragging) updateFromEvent(e.touches[0].clientX);
+    }, { passive: true });
+    document.addEventListener('touchend', function () { isDragging = false; });
+
+    // Teclado
+    compareSlider.addEventListener('keydown', function (e) {
+      const current = parseFloat(compareSlider.getAttribute('aria-valuenow') || '50');
+      if (e.key === 'ArrowLeft') { setComparePosition(current - 5); e.preventDefault(); }
+      if (e.key === 'ArrowRight') { setComparePosition(current + 5); e.preventDefault(); }
+      if (e.key === 'Home') { setComparePosition(0); e.preventDefault(); }
+      if (e.key === 'End') { setComparePosition(100); e.preventDefault(); }
+    });
+
+    setComparePosition(50);
+  }
+
+  /* ---------- 6. SKILL 2: FAQ ACORDEÓN ACCESIBLE ---------- */
+  const faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach(function (item) {
+    const btn = item.querySelector('.faq-question');
+    const ans = item.querySelector('.faq-answer');
+    btn.addEventListener('click', function () {
+      const isOpen = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(isOpen));
+      if (isOpen) {
+        ans.style.maxHeight = ans.scrollHeight + 'px';
+      } else {
+        ans.style.maxHeight = '0';
+      }
+    });
+  });
+
+  /* ---------- 7. SKILL 3: GAMES - TARJETAS DE CASOS ---------- */
+  const caseCards = document.querySelectorAll('.case-card');
+  caseCards.forEach(function (card) {
+    card.addEventListener('click', function () {
+      caseCards.forEach(function (c) { c.classList.remove('selected'); });
+      card.classList.add('selected');
+      const caseNum = card.getAttribute('data-case');
+      const caseTitles = {
+        '1': 'Bebida energética para menores',
+        '2': 'Anuncio de "whitening" con sesgo racial',
+        '3': 'Inmobiliaria "Desde $35,000"'
+      };
+      showToast('Caso ' + caseNum + ' seleccionado: ' + caseTitles[caseNum] + '. ¡Analízalo con tu equipo!', 'success');
+    });
+    card.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
+    });
+  });
+
+  // Roles
+  const roleCards = document.querySelectorAll('.role-card');
+  const roleDescriptions = {
+    'investigador': 'Misión: identificar el tipo de comunicación (marketing, publicidad o RRPP) y justificar con evidencia.',
+    'abogado': 'Misión: analizar si el caso vulnera la Ley N.° 29571, el CONAR o derechos del consumidor.',
+    'creativo': 'Misión: proponer una versión corregida del mensaje respetando el marco ético-legal.',
+    'consumidor': 'Misión: evaluar el impacto del anuncio en el público objetivo y la comunidad.'
+  };
+  roleCards.forEach(function (rc) {
+    rc.addEventListener('click', function () {
+      roleCards.forEach(function (r) { r.classList.remove('active'); });
+      rc.classList.add('active');
+      const role = rc.getAttribute('data-role');
+      showToast(roleDescriptions[role], 'success');
+    });
+    rc.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); rc.click(); }
+    });
+  });
+
+  /* ---------- 8. SKILL 4: ESCAPE ROOM ---------- */
+  const challenges = document.querySelectorAll('.challenge');
+  const vaultDigits = document.querySelectorAll('.vault-digit');
+  const code = ['1', '2', '3', '4'];
+  let challengeProgress = 0;
+
+  challenges.forEach(function (ch, idx) {
+    ch.addEventListener('click', function () {
+      if (ch.classList.contains('locked')) {
+        showToast('Este reto está bloqueado. Completa el anterior primero.', 'error');
+        return;
+      }
+      // Marcar como completado
+      if (!ch.classList.contains('completed')) {
+        ch.classList.add('completed');
+        ch.querySelector('.challenge-num').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;"><polyline points="20 6 9 17 4 12"/></svg>';
+        // Llenar dígito del vault
+        if (vaultDigits[idx]) {
+          vaultDigits[idx].textContent = code[idx];
+          vaultDigits[idx].classList.add('filled');
+        }
+        // Desbloquear siguiente
+        if (idx + 1 < challenges.length) {
+          challenges[idx + 1].classList.remove('locked');
+        }
+        challengeProgress++;
+        showToast('Reto ' + (idx + 1) + ' completado. Dígito desbloqueado: ' + code[idx], 'success');
+
+        // Si todos completados
+        if (challengeProgress === challenges.length) {
+          setTimeout(function () {
+            showToast('¡Caja fuerte abierta! Certificado de logro desbloqueado. Restauraste la ética publicitaria.', 'success');
+          }, 800);
+        }
+      } else {
+        showToast('Este reto ya está completado.', 'success');
+      }
+    });
+    ch.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ch.click(); }
+    });
+  });
+
+  // Timer del escape room
+  const timerDisplay = document.getElementById('timerDisplay');
+  if (timerDisplay) {
+    let totalSec = 45 * 60;
+    setInterval(function () {
+      if (totalSec <= 0) return;
+      totalSec--;
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      timerDisplay.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      if (totalSec < 300) { timerDisplay.parentElement.style.background = 'rgba(214, 40, 40, 0.3)'; }
+    }, 1000);
+  }
+
+  /* ---------- 9. SKILL 5: REPRODUCTOR DE LÍNEA DE TIEMPO ---------- */
+  const playerSteps = [
+    { year: '1950', title: 'Prensa y litografía', text: 'Ilustración realista, tipografía serif, tres tintas. La publicidad es informativa y detallada.' },
+    { year: '1980', title: 'Televisión a color', text: 'Spot filmado en 35mm, jingles memorables. La publicidad se vuelve sonora y narrativa.' },
+    { year: '2000', title: 'Banner digital', text: 'HTML estático, GIF animado. Aparece AdWords y el email marketing masivo.' },
+    { year: '2020', title: 'Reel y mobile-first', text: 'Vertical, motion graphics, IA generativa. Micro-influencers y contenido efímero.' }
+  ];
+  let currentStep = 0;
+  let isPlaying = false;
+  let playTimer = null;
+
+  const playerContent = document.getElementById('playerContent');
+  const playerFill = document.getElementById('playerFill');
+  const playerStepEl = document.getElementById('playerStep');
+  const playBtn = document.getElementById('playBtn');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  function renderPlayer() {
+    const s = playerSteps[currentStep];
+    playerContent.innerHTML = '<h4 style="color: var(--color-primary-dark); margin-bottom: var(--space-2);">' + s.year + ' · ' + s.title + '</h4>' +
+      '<p style="color: var(--color-text-muted);">' + s.text + '</p>';
+    playerFill.style.width = ((currentStep + 1) / playerSteps.length * 100) + '%';
+    playerStepEl.textContent = currentStep + 1;
+  }
+
+  function nextStep() {
+    currentStep = (currentStep + 1) % playerSteps.length;
+    renderPlayer();
+  }
+
+  function prevStep() {
+    currentStep = (currentStep - 1 + playerSteps.length) % playerSteps.length;
+    renderPlayer();
+  }
+
+  function togglePlay() {
+    isPlaying = !isPlaying;
+    if (isPlaying) {
+      playBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+      playBtn.setAttribute('aria-label', 'Pausar animación');
+      playTimer = setInterval(nextStep, 2500);
+    } else {
+      playBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>';
+      playBtn.setAttribute('aria-label', 'Reproducir animación');
+      clearInterval(playTimer);
+    }
+  }
+
+  if (playBtn) playBtn.addEventListener('click', togglePlay);
+  if (prevBtn) prevBtn.addEventListener('click', function () { if (isPlaying) togglePlay(); prevStep(); });
+  if (nextBtn) nextBtn.addEventListener('click', function () { if (isPlaying) togglePlay(); nextStep(); });
+  renderPlayer();
+
+  /* ---------- 10. SKILL 5: SIMULADOR CON SLIDERS ---------- */
+  const simVentas = document.getElementById('simVentas');
+  const simReputacion = document.getElementById('simReputacion');
+  const simPresupuesto = document.getElementById('simPresupuesto');
+  const valVentas = document.getElementById('valVentas');
+  const valReputacion = document.getElementById('valReputacion');
+  const valPresupuesto = document.getElementById('valPresupuesto');
+  const barMarketing = document.getElementById('barMarketing');
+  const barPublicidad = document.getElementById('barPublicidad');
+  const barRRPP = document.getElementById('barRRPP');
+  const simResultText = document.getElementById('simResultText');
+
+  function updateSim() {
+    const v = parseInt(simVentas.value);
+    const r = parseInt(simReputacion.value);
+    const p = parseInt(simPresupuesto.value);
+    valVentas.textContent = v + '%';
+    valReputacion.textContent = r + '%';
+    const presets = ['Bajo', 'Medio-bajo', 'Medio', 'Medio-alto', 'Alto'];
+    valPresupuesto.textContent = presets[Math.floor(p / 25)] || 'Medio';
+
+    // Cálculo heurístico del peso de cada disciplina
+    const marketing = 40 + (v - r) * 0.2;
+    const publicidad = 30 + v * 0.5 - (100 - p) * 0.2;
+    const rrpp = 30 + r * 0.5 - (100 - p) * 0.1;
+
+    const total = marketing + publicidad + rrpp;
+    const mPct = Math.max(10, Math.min(100, (marketing / total) * 100));
+    const pPct = Math.max(10, Math.min(100, (publicidad / total) * 100));
+    const rPct = Math.max(10, Math.min(100, (rrpp / total) * 100));
+
+    barMarketing.parentElement.style.height = mPct + '%';
+    barPublicidad.parentElement.style.height = pPct + '%';
+    barRRPP.parentElement.style.height = rPct + '%';
+    barMarketing.textContent = Math.round(mPct);
+    barPublicidad.textContent = Math.round(pPct);
+    barRRPP.textContent = Math.round(rPct);
+
+    // Recomendación
+    let rec = '';
+    if (v > 60 && p > 50) {
+      rec = 'Con alta prioridad a ventas y presupuesto holgado, prioriza publicidad paga masiva con apoyo de RRPP de producto.';
+    } else if (v > 60 && p <= 50) {
+      rec = 'Con alta prioridad a ventas pero presupuesto limitado, enfócate en publicidad digital segmentada y marketing directo.';
+    } else if (r > 60) {
+      rec = 'Con prioridad a reputación, despliega RRPP estratégicas con medios y comunidad, complementadas con publicidad institucional.';
+    } else {
+      rec = 'Con objetivos balanceados, distribuye esfuerzos entre las tres disciplinas con énfasis en contenidos de marca.';
+    }
+    simResultText.textContent = rec;
+  }
+
+  [simVentas, simReputacion, simPresupuesto].forEach(function (s) {
+    if (s) s.addEventListener('input', updateSim);
+  });
+  if (simVentas) updateSim();
+
+  /* ---------- 11. SKILL 5: MICRO-COMPROBACIÓN ---------- */
+  const quizOptions = document.querySelectorAll('.quiz-option');
+  const quizFeedback = document.getElementById('quizFeedback');
+
+  quizOptions.forEach(function (opt) {
+    opt.addEventListener('click', function () {
+      if (quizFeedback.classList.contains('show')) return;
+      const isCorrect = opt.getAttribute('data-correct') === 'true';
+      quizOptions.forEach(function (o) { o.classList.remove('selected'); });
+      opt.classList.add('selected');
+
+      if (isCorrect) {
+        opt.classList.add('correct');
+        quizFeedback.className = 'quiz-feedback show success';
+        quizFeedback.innerHTML = '<strong>¡Correcto!</strong> R: Reconocemos tu análisis preciso. E: Especificamos que es publicidad engañosa bajo la Ley N.° 29571, sancionada por INDECOPI. A: Avanza proponiendo una versión corregida del anuncio con precio transparente.';
+      } else {
+        opt.classList.add('incorrect');
+        quizFeedback.className = 'quiz-feedback show error';
+        quizFeedback.innerHTML = '<strong>Respuesta incorrecta.</strong> R: Reconocemos el esfuerzo de análisis. E: Especificamos que la respuesta correcta es la B: publicidad engañosa bajo la Ley N.° 29571. A: Avanza revisando el cheatsheet legal de la sección anterior.';
+      }
+    });
+    opt.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); opt.click(); }
+    });
+  });
+
+  /* ---------- 12. FORMULARIO CON VALIDACIÓN ---------- */
+  const form = document.getElementById('feedbackForm');
+  const fname = document.getElementById('fname');
+  const femail = document.getElementById('femail');
+  const fskill = document.getElementById('fskill');
+  const fmsg = document.getElementById('fmsg');
+  const charCount = document.getElementById('charCount');
+
+  function setFieldState(input, hint, state, message) {
+    input.classList.remove('valid', 'invalid');
+    if (state) input.classList.add(state);
+    hint.className = 'form-hint' + (state ? ' ' + state : '');
+    hint.textContent = message;
+  }
+
+  function validateName() {
+    const hint = document.getElementById('fname-hint');
+    const v = fname.value.trim();
+    if (v.length === 0) { setFieldState(fname, hint, 'invalid', 'El nombre es obligatorio.'); return false; }
+    if (v.length < 2) { setFieldState(fname, hint, 'invalid', 'Mínimo 2 caracteres.'); return false; }
+    setFieldState(fname, hint, 'success', 'Nombre válido.'); return true;
+  }
+  function validateEmail() {
+    const hint = document.getElementById('femail-hint');
+    const v = femail.value.trim();
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (v.length === 0) { setFieldState(femail, hint, 'invalid', 'El correo es obligatorio.'); return false; }
+    if (!re.test(v)) { setFieldState(femail, hint, 'invalid', 'Correo no válido.'); return false; }
+    setFieldState(femail, hint, 'success', 'Correo válido.'); return true;
+  }
+  function validateSkill() {
+    const hint = document.getElementById('fskill-hint');
+    if (!fskill.value) { setFieldState(fskill, hint, 'invalid', 'Selecciona un skill.'); return false; }
+    setFieldState(fskill, hint, 'success', 'Skill seleccionado.'); return true;
+  }
+  function validateRating() {
+    const hint = document.getElementById('rating-hint');
+    const checked = document.querySelector('input[name="rating"]:checked');
+    if (!checked) { hint.className = 'form-hint error'; hint.textContent = 'Selecciona al menos una estrella.'; return false; }
+    hint.className = 'form-hint success';
+    hint.textContent = 'Gracias por tu calificación: ' + checked.value + ' estrella(s).';
+    return true;
+  }
+
+  fname.addEventListener('blur', validateName);
+  femail.addEventListener('blur', validateEmail);
+  fskill.addEventListener('change', validateSkill);
+  document.querySelectorAll('input[name="rating"]').forEach(function (r) { r.addEventListener('change', validateRating); });
+  if (fmsg && charCount) {
+    fmsg.addEventListener('input', function () { charCount.textContent = fmsg.value.length; });
+  }
+
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const ok = [validateName(), validateEmail(), validateSkill(), validateRating()].every(Boolean);
+      if (ok) {
+        showToast('¡Gracias! Tu feedback fue registrado correctamente.', 'success');
+        form.reset();
+        document.querySelectorAll('.form-control').forEach(function (c) { c.classList.remove('valid', 'invalid'); });
+        document.querySelectorAll('.form-hint').forEach(function (h) { h.className = 'form-hint'; });
+        document.getElementById('fname-hint').textContent = 'Ingresa tu nombre (mínimo 2 caracteres).';
+        document.getElementById('femail-hint').textContent = 'Usa un correo válido, ej. nombre@iesp.edu.pe';
+        document.getElementById('fskill-hint').textContent = 'Elige una opción.';
+        document.getElementById('rating-hint').textContent = 'Selecciona al menos una estrella.';
+        charCount.textContent = '0';
+      } else {
+        showToast('Revisa los campos marcados en rojo.', 'error');
+        const firstInvalid = form.querySelector('.invalid');
+        if (firstInvalid) firstInvalid.focus();
+      }
+    });
+  }
+
+  /* ---------- 13. GRÁFICOS COMPARATIVOS ---------- */
+  function initCharts() {
+    if (typeof Chart === 'undefined') return;
+    const C = {
+      primary: '#1a4d6e', accent: '#e76f51', secondary: '#f4a261',
+      success: '#2a9d8f', purple: '#6a4c93', text: '#1f2937',
+      muted: '#6b7280', grid: '#e5e7eb'
+    };
+    Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
+    Chart.defaults.color = C.text;
+
+    // Torta: distribución temporal por skill
+    const pieCtx = document.getElementById('chartPie');
+    if (pieCtx) {
+      new Chart(pieCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Estilos Visuales - 35 min', 'Landing Pages - 30 min', 'Games - 35 min', 'Escape Room - 20 min', 'Animaciones - 15 min'],
+          datasets: [{
+            data: [35, 30, 35, 20, 15],
+            backgroundColor: [C.primary, C.accent, C.success, C.secondary, C.purple],
+            borderWidth: 2, borderColor: '#fff', hoverOffset: 8
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { padding: 10, font: { size: 11 }, usePointStyle: true, pointStyle: 'circle' } },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) {
+                  const total = ctx.dataset.data.reduce(function (a, b) { return a + b; }, 0);
+                  const pct = ((ctx.parsed / total) * 100).toFixed(1);
+                  return ctx.label.split(' - ')[0] + ': ' + ctx.parsed + ' min (' + pct + '%)';
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // Barras: cobertura DUA por skill
+    const barCtx = document.getElementById('chartBar');
+    if (barCtx) {
+      new Chart(barCtx, {
+        type: 'bar',
+        data: {
+          labels: ['Estilos Visuales', 'Landing Pages', 'Games', 'Escape Room', 'Animaciones'],
+          datasets: [
+            { label: 'Múltiples Representaciones', data: [5, 4, 4, 4, 5], backgroundColor: C.primary, borderRadius: 4 },
+            { label: 'Múltiples Acción/Expresión', data: [4, 4, 5, 5, 5], backgroundColor: C.accent, borderRadius: 4 },
+            { label: 'Múltiples Engagement', data: [4, 4, 5, 5, 5], backgroundColor: C.success, borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: {
+            y: { beginAtZero: true, max: 5, ticks: { stepSize: 1, color: C.muted }, grid: { color: C.grid }, title: { display: true, text: 'Cobertura DUA (1-5)', color: C.muted } },
+            x: { ticks: { color: C.muted, font: { size: 10 } }, grid: { display: false } }
+          },
+          plugins: {
+            legend: { position: 'bottom', labels: { padding: 10, font: { size: 11 }, usePointStyle: true } },
+            tooltip: { callbacks: { label: function (ctx) { return ctx.dataset.label + ': ' + ctx.parsed.y + '/5'; } } }
+          }
+        }
+      });
+    }
+
+    // Dispersión: skills vs fases Kolb
+    const scatterCtx = document.getElementById('chartScatter');
+    if (scatterCtx) {
+      const scatterData = [
+        { x: 1, y: 4.5, label: 'Estilos Visuales en EC' },
+        { x: 2, y: 4.0, label: 'Landing Pages en OR' },
+        { x: 3, y: 4.2, label: 'Landing Pages en CA' },
+        { x: 4, y: 5.0, label: 'Games en EA' },
+        { x: 4, y: 4.8, label: 'Escape Room en EA' },
+        { x: 1, y: 4.7, label: 'Animaciones en EC' },
+        { x: 2, y: 4.5, label: 'Animaciones en OR' },
+        { x: 3, y: 4.8, label: 'Animaciones en CA' },
+        { x: 4, y: 4.9, label: 'Animaciones en EA' }
+      ];
+      new Chart(scatterCtx, {
+        type: 'scatter',
+        data: {
+          datasets: [{
+            label: 'Skill por fase Kolb',
+            data: scatterData,
+            backgroundColor: C.purple,
+            borderColor: C.primary,
+            borderWidth: 2, pointRadius: 10, pointHoverRadius: 14
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: {
+            x: {
+              title: { display: true, text: 'Fase Kolb (1=EC, 2=OR, 3=CA, 4=EA)', color: C.muted },
+              min: 0.5, max: 4.5,
+              ticks: { stepSize: 1, color: C.muted, callback: function (v) {
+                const names = { 1: 'EC', 2: 'OR', 3: 'CA', 4: 'EA' };
+                return names[v] || '';
+              } },
+              grid: { color: C.grid }
+            },
+            y: {
+              title: { display: true, text: 'Profundidad de aplicación (1-5)', color: C.muted },
+              min: 0, max: 5.5,
+              ticks: { color: C.muted, stepSize: 1 },
+              grid: { color: C.grid }
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: function (ctx) { const d = ctx.raw; return d.label + ' - Profundidad: ' + d.y.toFixed(1) + '/5'; } } }
+          }
+        }
+      });
+    }
+  }
+  if (typeof Chart !== 'undefined') { initCharts(); }
+  else {
+    document.addEventListener('DOMContentLoaded', function () {
+      const tryInit = function () {
+        if (typeof Chart !== 'undefined') { initCharts(); }
+        else { setTimeout(tryInit, 200); }
+      };
+      tryInit();
+    });
+  }
+
+  /* ---------- 14. SCROLL SUAVE ---------- */
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          target.setAttribute('tabindex', '-1');
+          target.focus({ preventScroll: true });
+        }
+      });
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
